@@ -25,7 +25,8 @@ async function main() {
         WHERE c.id IN ('c1','c2','c3','c4')
           AND NOT EXISTS (SELECT 1 FROM customer_accounts a WHERE a.customer_id = c.id)
           AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)
-          AND NOT EXISTS (SELECT 1 FROM bookings b WHERE b.customer_id = c.id)`);
+          AND NOT EXISTS (SELECT 1 FROM bookings b WHERE b.customer_id = c.id)
+          AND NOT EXISTS (SELECT 1 FROM financial_records f WHERE f.customer_id = c.id)`);
       await run("employees", "DELETE FROM employees WHERE id IN ('E-01','E-02','E-03')");
       await run("inventoryItems", `DELETE FROM inventory_items i WHERE i.name IN (
         'Galinha do Campo (un)','Lagosta do Kwanza (kg)','Garoupa Fresca (kg)',
