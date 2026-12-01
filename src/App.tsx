@@ -10,6 +10,7 @@ import { MenuItem, Order, Table, Booking, Employee, InventoryItem, FinancialReco
 export default function App() {
   // Navigation mode: customer facing portal vs restaurant admin dashboard
   const [viewMode, setViewMode] = useState<'customer' | 'admin'>('customer');
+  const isAdminRoute = window.location.pathname.replace(/\\/+$/, '') === '/admin';
 
   // Conta autenticada no site (cliente) ou no painel (administração)
   const [account, setAccount] = useState<SiteAccount | null>(null);
@@ -82,6 +83,7 @@ export default function App() {
     if (next.kind === 'admin') {
       setAdminLink(true);
       setViewMode('admin');
+      if (window.location.pathname !== '/admin') window.history.replaceState({}, '', '/admin');
     }
   };
 
@@ -286,7 +288,7 @@ export default function App() {
       )}
 
       <main>
-        {viewMode === 'customer' ? (
+        {viewMode !== 'admin' || !isSiteAdmin ? (
           <CustomerPortal 
             state={globalState} 
             isLoading={isLoading}
