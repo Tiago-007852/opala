@@ -169,21 +169,26 @@ app.get(
 // administrativa válida. O ficheiro segue diretamente do browser para Blob.
 app.post(
   "/api/menu/upload",
+  requireAdmin,
   ah(async (req, res) => {
+    const headers = new Headers();
+    for (const [key, value] of Object.entries(req.headers)) {
+      if (value !== undefined) headers.set(key, Array.isArray(value) ? value.join(", ") : value);
+    }
+    const request = new Request(new URL(req.originalUrl, `https://${req.headers.host ?? "localhost"}`), {
+      method: "POST",
+      headers,
+      body: JSON.stringify(req.body ?? {}),
+    });
+
     const result = await handleUpload({
       body: req.body,
-      request: req,
-      onBeforeGenerateToken: async () => {
-        if (!req.admin) {
-          throw new Error("É necessário iniciar sessão como administrador para carregar fotografias.");
-        }
-
-        return {
-          allowedContentTypes: ["image/jpeg", "image/png", "image/webp"],
-          maximumSizeInBytes: 8 * 1024 * 1024,
-          addRandomSuffix: true,
-        };
-      },
+      request,
+      onBeforeGenerateToken: async () => ({
+        allowedContentTypes: ["image/jpeg", "image/png", "image/webp"],
+        maximumSizeInBytes: 8 * 1024 * 1024,
+        addRandomSuffix: true,
+      }),
     });
 
     res.status(200).json(result);
