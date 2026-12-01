@@ -1,5 +1,6 @@
 import { formatKz } from "../utils/format";
 import DishPhoto from "./DishPhoto";
+import { upload } from "@vercel/blob/client";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
@@ -35,7 +36,8 @@ import {
   Percent, 
   BellRing, 
   Download,
-  Award
+  Award,
+  Upload
 } from "lucide-react";
 import { MenuItem, Order, Table, Booking, Employee, InventoryItem, FinancialRecord, Customer } from "../types";
 
@@ -146,6 +148,10 @@ export default function AdminPanel({
 
   // Add Item / Edit Item Form
   const [isMenuFormOpen, setIsMenuFormOpen] = useState<boolean>(false);
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<string>("");
+  const [photoError, setPhotoError] = useState<string>("");
+  const [isUploadingPhoto, setIsUploadingPhoto] = useState<boolean>(false);
   const [editingMenuItem, setEditingMenuItem] = useState<MenuItem | null>(null);
   const [menuForm, setMenuForm] = useState({
     name: '',
@@ -259,38 +265,81 @@ export default function AdminPanel({
     await onUpdateOrderStatus(orderId, status);
   };
 
-  // Save dish to Menu
+  // Save dish to Menu. If a file was selected, upload it first and persist its
+  // permanent Vercel Blob URL in menu_items.image.
   const handleSaveMenu = async (e: React.FormEvent) => {
     e.preventDefault();
-    const ingredientsArr = menuForm.ingredients.split(',').map(i => i.trim()).filter(Boolean);
-    const itemPayload = {
-      name: menuForm.name,
-      description: menuForm.description,
-      price: Number(menuForm.price),
-      category: menuForm.category,
-      image: menuForm.image || "https://images.unsplash.com/photo-1544025162-d76694265947?w=600",
-      ingredients: ingredientsArr,
-      averageTime: Number(menuForm.averageTime),
-      tags: menuForm.tags as any[],
-      nutritionalValue: {
-        calories: Number(menuForm.calories),
-        protein: Number(menuForm.protein),
-        carbs: Number(menuForm.carbs),
-        fat: Number(menuForm.fat)
-      },
-      extras: menuForm.extras,
-      sauces: menuForm.sauces
-    };
+    setPhotoError('');
+    setIsUploadingPhoto(true);
 
-    if (editingMenuItem) {
-      await onUpdateMenuItem(editingMenuItem.id, itemPayload);
-    } else {
-      await onAddMenuItem(itemPayload);
+    try {
+      let imageUrl = menuForm.image;
+      if (photoFile) {
+        const blob = await upload(
+          `menu/${photoFile.name.replace(/[^a-zA-Z0-9._-]/g, "-")}`,
+          photoFile,
+          {
+            access: "public",
+            handleUploadUrl: "/api/menu/upload",
+            contentType: photoFile.type,
+          }
+        );
+        imageUrl = blob.url;
+      }
+
+      const ingredientsArr = menuForm.ingredients.split(',').map(i => i.trim()).filter(Boolean);
+      const itemPayload = {
+        name: menuForm.name,
+        description: menuForm.description,
+        price: Number(menuForm.price),
+        category: menuForm.category,
+        image: imageUrl,
+        ingredients: ingredientsArr,
+        averageTime: Number(menuForm.averageTime),
+        tags: menuForm.tags as any[],
+        nutritionalValue: {
+          calories: Number(menuForm.calories),
+          protein: Number(menuForm.protein),
+          carbs: Number(menuForm.carbs),
+          fat: Number(menuForm.fat)
+        },
+        extras: menuForm.extras,
+        sauces: menuForm.sauces
+      };
+
+      if (editingMenuItem) {
+        await onUpdateMenuItem(editingMenuItem.id, itemPayload);
+      } else {
+        await onAddMenuItem(itemPayload);
+      }
+
+      setIsMenuFormOpen(false);
+      setEditingMenuItem(null);
+      setPhotoFile(null);
+      if (photoPreview.startsWith('blob:')) URL.revokeObjectURL(photoPreview);
+      setPhotoPreview('');
+      resetMenuForm();
+    } catch (error) {
+      setPhotoError(error instanceof Error ? error.message : 'Não foi possível carregar a fotografia.');
+    } finally {
+      setIsUploadingPhoto(false);
     }
+  };
 
-    setIsMenuFormOpen(false);
-    setEditingMenuItem(null);
-    resetMenuForm();
+  const handlePhotoChange = (file?: File) => {
+    setPhotoError('');
+    if (!file) return;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      setPhotoError('Formato não suportado. Escolha JPG, PNG ou WEBP.');
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      setPhotoError('A fotografia não pode ultrapassar 8 MB.');
+      return;
+    }
+    if (photoPreview.startsWith('blob:')) URL.revokeObjectURL(photoPreview);
+    setPhotoFile(file);
+    setPhotoPreview(URL.createObjectURL(file));
   };
 
   const resetMenuForm = () => {
@@ -936,7 +985,7 @@ export default function AdminPanel({
             <div className="flex flex-col sm:flex-row justify-between gap-4">
               <button 
                 id="btn-add-dish"
-                onClick={() => { resetMenuForm(); setEditingMenuItem(null); setIsMenuFormOpen(true); }}
+                onClick={() => { resetMenuForm(); setEditingMenuItem(null); setPhotoFile(null); if (photoPreview.startsWith("blob:")) URL.revokeObjectURL(photoPreview); setPhotoPreview(""); setPhotoError(""); setIsMenuFormOpen(true); }}
                 className="bg-amber-500 hover:bg-amber-600 text-black text-xs font-semibold px-4 py-2.5 rounded-lg flex items-center gap-1.5 self-start"
               >
                 <Plus className="w-4 h-4" />
@@ -980,6 +1029,10 @@ export default function AdminPanel({
                         <button 
                           onClick={() => {
                             setEditingMenuItem(item);
+                            setPhotoFile(null);
+                            if (photoPreview.startsWith("blob:")) URL.revokeObjectURL(photoPreview);
+                            setPhotoPreview(item.image || "");
+                            setPhotoError("");
                             setMenuForm({
                               name: item.name,
                               description: item.description,
@@ -1058,9 +1111,25 @@ export default function AdminPanel({
                             <option value="bebidas">Bebidas</option>
                           </select>
                         </div>
-                        <div className="space-y-1">
-                          <label className="text-gray-400 uppercase tracking-widest text-[9px]">Imagem (URL)</label>
-                          <input type="text" placeholder="https://..." value={menuForm.image} onChange={(e) => setMenuForm({ ...menuForm, image: e.target.value })} className="w-full bg-black border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-amber-500" />
+                        <div className="space-y-2">
+                          <label className="text-gray-400 uppercase tracking-widest text-[9px]">Fotografia do prato</label>
+                          <label className="flex items-center justify-center gap-2 w-full bg-black border border-dashed border-amber-500/40 hover:border-amber-500 rounded-lg p-3 text-amber-400 cursor-pointer transition-colors">
+                            <Upload className="w-4 h-4" />
+                            <span>{photoFile ? photoFile.name : 'Carregar fotografia (JPG, PNG ou WEBP)'}</span>
+                            <input
+                              type="file"
+                              accept="image/jpeg,image/png,image/webp"
+                              className="sr-only"
+                              onChange={(e) => handlePhotoChange(e.target.files?.[0])}
+                            />
+                          </label>
+                          <p className="text-[10px] text-gray-500">Máximo 8 MB. A fotografia é guardada na Vercel Blob.</p>
+                          <label className="text-gray-500 uppercase tracking-widest text-[9px]">Ou usar URL de imagem</label>
+                          <input type="url" placeholder="https://..." value={menuForm.image} onChange={(e) => { setPhotoFile(null); setPhotoPreview(''); setMenuForm({ ...menuForm, image: e.target.value }); }} className="w-full bg-black border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-amber-500" />
+                          {(photoPreview || menuForm.image) && (
+                            <img src={photoPreview || menuForm.image} alt="Pré-visualização da fotografia do prato" className="w-full h-36 object-cover rounded-lg border border-white/10" />
+                          )}
+                          {photoError && <p role="alert" className="text-red-400 text-xs">{photoError}</p>}
                         </div>
                       </div>
 
@@ -1093,8 +1162,8 @@ export default function AdminPanel({
                         </div>
                       </div>
 
-                      <button type="submit" className="w-full bg-amber-500 hover:bg-amber-600 text-black font-semibold py-3.5 rounded-lg text-xs uppercase tracking-wider">
-                        Salvar prato
+                      <button type="submit" disabled={isUploadingPhoto} className="w-full bg-amber-500 hover:bg-amber-600 disabled:opacity-50 disabled:cursor-not-allowed text-black font-semibold py-3.5 rounded-lg text-xs uppercase tracking-wider">
+                        {isUploadingPhoto ? (photoFile ? "A carregar fotografia..." : "A guardar prato...") : "Salvar prato"}
                       </button>
                     </form>
                   </motion.div>

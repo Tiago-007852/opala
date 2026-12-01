@@ -1,4 +1,5 @@
 import express from "express";
+import { handleUpload } from "@vercel/blob/client";
 import path from "path";
 import type { NextFunction, Request, RequestHandler, Response } from "express";
 import { GoogleGenAI } from "@google/genai";
@@ -159,6 +160,38 @@ app.get(
     }
 
     res.json(state);
+  })
+);
+
+// ---- Upload de fotografias dos pratos (Vercel Blob) ----
+//
+// O endpoint de início do upload só emite um token quando existe uma sessão
+// administrativa válida. O ficheiro segue diretamente do browser para Blob.
+app.post(
+  "/api/menu/upload",
+  requireAdmin,
+  ah(async (req, res) => {
+    const headers = new Headers();
+    for (const [key, value] of Object.entries(req.headers)) {
+      if (value !== undefined) headers.set(key, Array.isArray(value) ? value.join(", ") : value);
+    }
+    const request = new Request(new URL(req.originalUrl, `https://${req.headers.host ?? "localhost"}`), {
+      method: "POST",
+      headers,
+      body: JSON.stringify(req.body ?? {}),
+    });
+
+    const result = await handleUpload({
+      body: req.body,
+      request,
+      onBeforeGenerateToken: async () => ({
+        allowedContentTypes: ["image/jpeg", "image/png", "image/webp"],
+        maximumSizeInBytes: 8 * 1024 * 1024,
+        addRandomSuffix: true,
+      }),
+    });
+
+    res.status(200).json(result);
   })
 );
 

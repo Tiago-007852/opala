@@ -207,11 +207,14 @@ export default function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(itemData)
       });
-      if (res.ok) {
-        await fetchState();
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error ?? "Não foi possível adicionar o prato.");
       }
+      await fetchState();
     } catch (err) {
       console.error("Error adding menu item:", err);
+      throw err;
     }
   };
 
@@ -222,11 +225,14 @@ export default function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(itemData)
       });
-      if (res.ok) {
-        await fetchState();
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error ?? "Não foi possível atualizar o prato.");
       }
+      await fetchState();
     } catch (err) {
       console.error("Error updating menu item:", err);
+      throw err;
     }
   };
 
