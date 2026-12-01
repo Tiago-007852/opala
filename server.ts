@@ -1,4 +1,5 @@
 import express from "express";
+import { handleUpload } from "@vercel/blob/client";
 import path from "path";
 import type { NextFunction, Request, RequestHandler, Response } from "express";
 import { GoogleGenAI } from "@google/genai";
@@ -159,6 +160,33 @@ app.get(
     }
 
     res.json(state);
+  })
+);
+
+// ---- Upload de fotografias dos pratos (Vercel Blob) ----
+//
+// O endpoint de início do upload só emite um token quando existe uma sessão
+// administrativa válida. O ficheiro segue diretamente do browser para Blob.
+app.post(
+  "/api/menu/upload",
+  ah(async (req, res) => {
+    const result = await handleUpload({
+      body: req.body,
+      request: req,
+      onBeforeGenerateToken: async () => {
+        if (!req.admin) {
+          throw new Error("É necessário iniciar sessão como administrador para carregar fotografias.");
+        }
+
+        return {
+          allowedContentTypes: ["image/jpeg", "image/png", "image/webp"],
+          maximumSizeInBytes: 8 * 1024 * 1024,
+          addRandomSuffix: true,
+        };
+      },
+    });
+
+    res.status(200).json(result);
   })
 );
 
