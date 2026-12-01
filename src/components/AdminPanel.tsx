@@ -165,7 +165,7 @@ export default function AdminPanel({
   });
 
   // QR Code Generation
-  const [selectedQRTable, setSelectedQRTable] = useState<string>('08');
+  const [selectedQRTable, setSelectedQRTable] = useState<string>('');
   const [qrSuccessMessage, setQrSuccessMessage] = useState<string>('');
 
   // Employee Form
@@ -312,11 +312,6 @@ export default function AdminPanel({
     });
   };
 
-  // QR Code Print Simulation
-  const handlePrintQR = () => {
-    setQrSuccessMessage(`PDF do QR Code da Mesa ${selectedQRTable} gerado e enviado para a fila de impressão!`);
-    setTimeout(() => setQrSuccessMessage(''), 4000);
-  };
 
   // Employee creation
   const handleCreateEmployee = async (e: React.FormEvent) => {
@@ -577,7 +572,7 @@ export default function AdminPanel({
                 [
                   { label: 'Receita Hoje', val: `Kz ${revenueToday.toFixed(2)}`, icon: DollarSign, color: 'text-green-400' },
                   { label: 'Pedidos Ativos', val: activeOrdersCount, icon: ShoppingBag, color: 'text-gold' },
-                  { label: 'Mesas Ocupadas', val: `${occupiedTablesCount} / 10`, icon: Smartphone, color: 'text-blue-400' },
+                  { label: 'Mesas Ocupadas', val: `${occupiedTablesCount} / ${state.tables.length}`, icon: Smartphone, color: 'text-blue-400' },
                   { label: 'Clientes CRM', val: activeCustomersCount, icon: Users, color: 'text-purple-400' },
                   { label: 'Ticket Médio', val: `Kz ${ticketMedio.toFixed(2)}`, icon: TrendingUp, color: 'text-teal-400' },
                   { label: 'Lucro Previsto', val: `Kz ${profit.toFixed(2)}`, icon: LineChart, color: 'text-emerald-400' }
@@ -607,45 +602,13 @@ export default function AdminPanel({
                       <h3 className="text-sm font-semibold text-white">Análise de Vendas Hoje</h3>
                       <p className="text-xs text-gray-500 font-light">Movimentação financeira por hora operacional</p>
                     </div>
-                    <span className="text-xs text-emerald-400 font-bold tracking-wider uppercase">+14% vs ontem</span>
+                    <span className="text-xs text-gray-500 font-bold tracking-wider uppercase">Dados reais</span>
                   </div>
 
-                  {/* Highly-engineered custom SVG Area Graph */}
-                  <div className="h-64 relative">
-                    <svg className="w-full h-full" viewBox="0 0 500 200" preserveAspectRatio="none">
-                      <defs>
-                        <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#C5A059" stopOpacity="0.4" />
-                          <stop offset="100%" stopColor="#C5A059" stopOpacity="0.0" />
-                        </linearGradient>
-                      </defs>
-                      {/* Grid lines */}
-                      <line x1="0" y1="50" x2="500" y2="50" stroke="#1f2937" strokeWidth="0.5" strokeDasharray="4" />
-                      <line x1="0" y1="100" x2="500" y2="100" stroke="#1f2937" strokeWidth="0.5" strokeDasharray="4" />
-                      <line x1="0" y1="150" x2="500" y2="150" stroke="#1f2937" strokeWidth="0.5" strokeDasharray="4" />
-
-                      {/* Area path */}
-                      <path 
-                        d="M 10 180 L 80 140 L 150 155 L 220 90 L 290 110 L 360 40 L 430 75 L 500 20 L 500 200 L 10 200 Z" 
-                        fill="url(#chartGrad)" 
-                      />
-                      {/* Line path */}
-                      <path 
-                        d="M 10 180 L 80 140 L 150 155 L 220 90 L 290 110 L 360 40 L 430 75 L 500 20" 
-                        fill="none" 
-                        stroke="#C5A059" 
-                        strokeWidth="2.5" 
-                      />
-                    </svg>
-                    <div className="absolute inset-0 flex justify-between text-[9px] text-gray-500 pt-52">
-                      <span>12:00h</span>
-                      <span>14:00h</span>
-                      <span>16:00h</span>
-                      <span>18:00h</span>
-                      <span>20:00h</span>
-                      <span>22:00h</span>
-                      <span>00:00h</span>
-                    </div>
+                  <div className="h-64 flex items-center justify-center text-center">
+                    <p className="text-xs text-gray-500 max-w-sm">
+                      O gráfico será apresentado quando existirem movimentos financeiros reais registados. Ainda não há dados suficientes para mostrar uma evolução de vendas.
+                    </p>
                   </div>
                 </div>
               )}
@@ -1155,74 +1118,20 @@ export default function AdminPanel({
             </div>
 
             <div className="grid md:grid-cols-2 gap-12 items-center">
-              {/* Controls */}
               <div className="space-y-6">
-                <div className="space-y-2">
-                  <label className="text-xs uppercase tracking-widest text-gray-400">Selecionar Mesa Operacional</label>
-                  <select 
-                    value={selectedQRTable}
-                    onChange={(e) => setSelectedQRTable(e.target.value)}
-                    className="w-full bg-black border border-white/10 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-amber-500"
-                  >
-                    {['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '15', '20'].map(num => (
-                      <option key={num} value={num}>Mesa {num}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-xs uppercase tracking-widest text-gray-400">Tipo de Experiência</label>
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-3 bg-black border border-white/5 p-3 rounded-lg text-xs">
-                      <Check className="w-4 h-4 text-amber-500" />
-                      <span>Associação automática de pedido na mesa</span>
-                    </div>
-                    <div className="flex items-center gap-3 bg-black border border-white/5 p-3 rounded-lg text-xs">
-                      <Check className="w-4 h-4 text-amber-500" />
-                      <span>Chamada de garçom em tempo real habilitada</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <button 
-                    onClick={handlePrintQR}
-                    className="flex-1 bg-amber-500 hover:bg-amber-600 text-black font-semibold py-3.5 rounded-lg text-xs uppercase tracking-widest flex items-center justify-center gap-2"
-                  >
-                    <Download className="w-4 h-4" />
-                    <span>Download PDF</span>
-                  </button>
-                </div>
-
-                {qrSuccessMessage && (
-                  <p className="text-xs text-green-400 bg-green-400/10 border border-green-500/20 p-3 rounded-lg text-center font-medium animate-pulse">{qrSuccessMessage}</p>
-                )}
+                <label className="text-xs uppercase tracking-widest text-gray-400">Selecionar mesa registada</label>
+                <select value={selectedQRTable} onChange={(e) => setSelectedQRTable(e.target.value)} className="w-full bg-black border border-white/10 rounded-lg p-3 text-sm text-white" disabled={state.tables.length === 0}>
+                  <option value="">Selecione uma mesa</option>
+                  {state.tables.map(table => <option key={table.id} value={table.id}>Mesa {table.id}</option>)}
+                </select>
+                <p className="text-xs text-gray-500">A lista apresenta apenas mesas efetivamente guardadas na base de dados.</p>
               </div>
-
-              {/* Live Mock QR sticker Card */}
-              <div className="bg-black border border-white/10 p-8 rounded-2xl text-center space-y-6 max-w-sm mx-auto shadow-2xl relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-full h-1.5 bg-amber-500" />
-                <span className="text-[10px] tracking-widest uppercase font-bold text-amber-500">MESA IDENTIFICADA</span>
-                
-                <div className="w-48 h-48 bg-white p-3 rounded-lg mx-auto flex items-center justify-center">
-                  {/* Styled visually high-fidelity QR Code simulation */}
-                  <div className="relative w-full h-full bg-zinc-950 p-2 rounded flex flex-col justify-between overflow-hidden">
-                    <div className="flex justify-between">
-                      <span className="w-6 h-6 border-4 border-amber-500 bg-transparent block" />
-                      <span className="w-6 h-6 border-4 border-amber-500 bg-transparent block" />
-                    </div>
-                    <div className="text-[10px] text-amber-500 font-bold font-mono py-2">STQR-{selectedQRTable}-OP</div>
-                    <div className="flex justify-between items-end">
-                      <span className="w-6 h-6 border-4 border-amber-500 bg-transparent block" />
-                      <span className="w-8 h-8 rounded bg-amber-500 flex items-center justify-center text-black font-extrabold text-[10px]">{selectedQRTable}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-1">
-                  <h4 className="text-sm font-semibold tracking-wide">Mesa {selectedQRTable}</h4>
-                  <p className="text-[10px] text-gray-500">Acesse: opala.com/menu?mesa={selectedQRTable}</p>
-                </div>
+              <div className="bg-black border border-white/10 p-8 rounded-2xl text-center min-h-64 flex items-center justify-center">
+                {state.tables.length === 0
+                  ? <p className="text-xs text-gray-500">Ainda não existem mesas registadas. Crie uma mesa para continuar.</p>
+                  : selectedQRTable
+                    ? <p className="text-xs text-gray-500">Mesa {selectedQRTable} selecionada. A geração do QR Code será ativada quando o endereço público do menu estiver configurado.</p>
+                    : <p className="text-xs text-gray-500">Selecione uma mesa para continuar.</p>}
               </div>
             </div>
           </div>
@@ -1328,7 +1237,7 @@ export default function AdminPanel({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/5">
-                  {state.inventory.map(item => (
+                  {state.inventory.length === 0 ? <tr><td colSpan={7} className="p-8 text-center text-gray-500">Ainda não existem artigos de estoque registados.</td></tr> : state.inventory.map(item => (
                     <tr key={item.id} className={item.quantity <= item.minLimit ? 'bg-red-500/5' : ''}>
                       <td className="p-4 font-medium text-white">{item.name}</td>
                       <td className="p-4 text-gray-400">{item.category}</td>
@@ -1428,7 +1337,7 @@ export default function AdminPanel({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/5">
-                  {state.financialRecords.map(rec => (
+                  {state.financialRecords.length === 0 ? <tr><td colSpan={4} className="p-8 text-center text-gray-500">Ainda não existem movimentos financeiros registados.</td></tr> : state.financialRecords.map(rec => (
                     <tr key={rec.id}>
                       <td className="p-4 font-medium text-white">{rec.description}</td>
                       <td className="p-4 text-gray-400">{rec.category}</td>
@@ -1463,7 +1372,7 @@ export default function AdminPanel({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/5">
-                  {state.customers.map(cust => (
+                  {state.customers.length === 0 ? <tr><td colSpan={7} className="p-8 text-center text-gray-500">Ainda não existem clientes registados.</td></tr> : state.customers.map(cust => (
                     <tr key={cust.id}>
                       <td className="p-4 font-semibold text-white">{cust.name}</td>
                       <td className="p-4 text-gray-400">{cust.email}</td>
@@ -1493,12 +1402,12 @@ export default function AdminPanel({
             <div className="bg-zinc-950 border border-white/5 rounded-2xl p-6 space-y-6">
               <h3 className="text-sm font-semibold uppercase text-gray-400">Cupons de Desconto Ativos</h3>
               <div className="space-y-3">
-                {state.coupons.map(coupon => (
+                {state.coupons.length === 0 ? <p className="text-xs text-gray-500 py-6">Ainda não existem cupões registados.</p> : state.coupons.map(coupon => (
                   <div key={coupon.code} className="bg-black border border-white/5 p-4 rounded-xl flex justify-between items-center">
                     <div className="space-y-1">
                       <span className="text-sm font-bold text-amber-500 font-mono tracking-widest">{coupon.code}</span>
                       <p className="text-xs text-gray-500 font-light">
-                        {coupon.type === 'percentage' ? `${coupon.discount}% de desconto` : `R$ ${coupon.discount},00 fixo de desconto`}
+                        {coupon.type === 'percentage' ? `${coupon.discount}% de desconto` : `Kz ${coupon.discount} fixo de desconto`}
                       </p>
                     </div>
                     <span className="bg-emerald-500/10 text-emerald-400 text-[10px] px-2.5 py-1 rounded-full font-bold border border-emerald-500/20">ATIVO</span>
@@ -1507,32 +1416,9 @@ export default function AdminPanel({
               </div>
             </div>
 
-            {/* Broadcast simulator */}
-            <div className="bg-zinc-950 border border-white/5 rounded-2xl p-6 space-y-4">
-              <div className="flex items-center gap-2">
-                <BellRing className="w-5 h-5 text-amber-500 animate-bounce" />
-                <h3 className="text-sm font-semibold">Disparo de Notificações em Massa</h3>
-              </div>
-              <p className="text-xs text-gray-400 font-light leading-relaxed">
-                Envie transmissões promocionais automáticas via WhatsApp ou notificações Push para toda a base cadastrada no CRM Opala.
-              </p>
-
-              <div className="space-y-4 pt-4 text-xs">
-                <div className="space-y-1">
-                  <label className="text-[10px] uppercase text-gray-500 font-bold">Mensagem WhatsApp / Push</label>
-                  <textarea 
-                    rows={4} 
-                    defaultValue="🍷 Noite do Vinho Opala! Jante hoje conosco e ganhe 15% de desconto no prato Filet Mignon Angus ao molho de vinho nobre. Utilize o cupom: OPALA10. Garanta sua reserva imediata."
-                    className="w-full bg-black border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-amber-500 resize-none"
-                  />
-                </div>
-                <button 
-                  onClick={() => alert("Push e WhatsApp transmitidos para 42 contatos com sucesso!")}
-                  className="w-full bg-amber-500 hover:bg-amber-600 text-black font-semibold py-3 rounded-lg tracking-wider text-xs uppercase"
-                >
-                  Agendar Disparo de Transmissão
-                </button>
-              </div>
+            <div className="bg-zinc-950 border border-white/5 rounded-2xl p-6">
+              <h3 className="text-sm font-semibold uppercase text-gray-400">Campanhas e notificações</h3>
+              <p className="text-xs text-gray-500 mt-3">O envio de campanhas ainda não está ligado a um serviço de mensagens. Nenhuma notificação será simulada ou marcada como enviada.</p>
             </div>
           </div>
         )}
@@ -1550,13 +1436,13 @@ export default function AdminPanel({
 
             <div className="grid grid-cols-2 gap-4 text-xs font-semibold pt-4">
               <button 
-                onClick={() => alert("Relatório de Fechamento de Caixa exportado!")}
+                onClick={() => alert("Ainda não existem dados suficientes para gerar este relatório.")}
                 className="bg-black hover:bg-zinc-900 border border-white/10 p-4 rounded-xl text-amber-500 flex flex-col items-center gap-2"
               >
                 <span>Exportar Fechamento de Hoje</span>
               </button>
               <button 
-                onClick={() => alert("Demonstrativo DRE Completo exportado!")}
+                onClick={() => alert("Ainda não existem dados suficientes para gerar este relatório.")}
                 className="bg-black hover:bg-zinc-900 border border-white/10 p-4 rounded-xl text-amber-500 flex flex-col items-center gap-2"
               >
                 <span>Demonstrativo DRE Semanal</span>
