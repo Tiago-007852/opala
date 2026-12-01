@@ -12,10 +12,10 @@
     "lint": "tsc --noEmit",
     "db:migrate": "tsx db/migrate.ts",
     "db:seed": "tsx db/seed.ts",
-    "db:seed:demo": "tsx db/seed-demo.ts",
     "db:setup": "npm run db:migrate && npm run db:seed",
     "db:check": "tsx db/check.ts",
-    "admin:create": "tsx db/create-admin.ts"
+    "admin:create": "tsx db/create-admin.ts",
+    "db:reset-demo": "tsx db/reset-demo-data.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
