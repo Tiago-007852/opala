@@ -316,6 +316,7 @@ export default function AdminPanel({
       setIsMenuFormOpen(false);
       setEditingMenuItem(null);
       setPhotoFile(null);
+      if (photoPreview.startsWith('blob:')) URL.revokeObjectURL(photoPreview);
       setPhotoPreview('');
       resetMenuForm();
     } catch (error) {
@@ -336,6 +337,7 @@ export default function AdminPanel({
       setPhotoError('A fotografia não pode ultrapassar 8 MB.');
       return;
     }
+    if (photoPreview.startsWith('blob:')) URL.revokeObjectURL(photoPreview);
     setPhotoFile(file);
     setPhotoPreview(URL.createObjectURL(file));
   };
@@ -983,7 +985,7 @@ export default function AdminPanel({
             <div className="flex flex-col sm:flex-row justify-between gap-4">
               <button 
                 id="btn-add-dish"
-                onClick={() => { resetMenuForm(); setEditingMenuItem(null); setPhotoFile(null); setPhotoPreview(""); setPhotoError(""); setIsMenuFormOpen(true); }}
+                onClick={() => { resetMenuForm(); setEditingMenuItem(null); setPhotoFile(null); if (photoPreview.startsWith("blob:")) URL.revokeObjectURL(photoPreview); setPhotoPreview(""); setPhotoError(""); setIsMenuFormOpen(true); }}
                 className="bg-amber-500 hover:bg-amber-600 text-black text-xs font-semibold px-4 py-2.5 rounded-lg flex items-center gap-1.5 self-start"
               >
                 <Plus className="w-4 h-4" />
@@ -1028,6 +1030,7 @@ export default function AdminPanel({
                           onClick={() => {
                             setEditingMenuItem(item);
                             setPhotoFile(null);
+                            if (photoPreview.startsWith("blob:")) URL.revokeObjectURL(photoPreview);
                             setPhotoPreview(item.image || "");
                             setPhotoError("");
                             setMenuForm({
@@ -1160,7 +1163,7 @@ export default function AdminPanel({
                       </div>
 
                       <button type="submit" disabled={isUploadingPhoto} className="w-full bg-amber-500 hover:bg-amber-600 disabled:opacity-50 disabled:cursor-not-allowed text-black font-semibold py-3.5 rounded-lg text-xs uppercase tracking-wider">
-                        {isUploadingPhoto ? "A carregar fotografia..." : "Salvar prato"}
+                        {isUploadingPhoto ? (photoFile ? "A carregar fotografia..." : "A guardar prato...") : "Salvar prato"}
                       </button>
                     </form>
                   </motion.div>
