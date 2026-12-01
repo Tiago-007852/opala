@@ -23,12 +23,15 @@ async function main() {
       await run("bookings", "DELETE FROM bookings WHERE id IN ('BK-1002','BK-1003')");
       await run("demoCustomers", `DELETE FROM customers c
         WHERE c.id IN ('c1','c2','c3','c4')
-          AND NOT EXISTS (SELECT 1 FROM customer_accounts a WHERE a.customer_id = c.id)`);
+          AND NOT EXISTS (SELECT 1 FROM customer_accounts a WHERE a.customer_id = c.id)
+          AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)
+          AND NOT EXISTS (SELECT 1 FROM bookings b WHERE b.customer_id = c.id)`);
       await run("employees", "DELETE FROM employees WHERE id IN ('E-01','E-02','E-03')");
-      await run("inventoryItems", `DELETE FROM inventory_items WHERE name IN (
+      await run("inventoryItems", `DELETE FROM inventory_items i WHERE i.name IN (
         'Galinha do Campo (un)','Lagosta do Kwanza (kg)','Garoupa Fresca (kg)',
         'Óleo de Palma (l)','Farinha de Mandioca (kg)','Bebida Kissangua (l)',
-        'Doce de Coco Cocada (kg)')`);
+        'Doce de Coco Cocada (kg)')
+        AND NOT EXISTS (SELECT 1 FROM inventory_movements m WHERE m.item_id = i.id)`);
       await run("coupons", "DELETE FROM coupons WHERE code IN ('OPALA10','VIPGOLD','BEMVINDO')");
       await run("tables", `DELETE FROM restaurant_tables t
         WHERE t.id = ANY($1::text[])
