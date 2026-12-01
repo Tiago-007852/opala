@@ -65,7 +65,8 @@ async function main() {
       if (rows.length > 0) menuInserted++;
     }
 
-    // Não inserir mesas, estoque, funcionários ou cupões de demonstração.\n\n    console.log("✓ Seed base aplicado");
+    // Não inserir mesas, estoque, funcionários ou cupões de demonstração.
+
     console.log(`  cardápio:      +${menuInserted} (${seedMenu.length} no total em src/data/menu.ts)`);
   } catch (error) {
     console.error("✖ Falha no seed:", describeDbError(error));
