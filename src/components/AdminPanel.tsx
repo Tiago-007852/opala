@@ -1237,7 +1237,7 @@ export default function AdminPanel({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/5">
-                  {state.inventory.map(item => (
+                  {state.inventory.length === 0 ? <tr><td colSpan={7} className="p-8 text-center text-gray-500">Ainda não existem artigos de estoque registados.</td></tr> : state.inventory.map(item => (
                     <tr key={item.id} className={item.quantity <= item.minLimit ? 'bg-red-500/5' : ''}>
                       <td className="p-4 font-medium text-white">{item.name}</td>
                       <td className="p-4 text-gray-400">{item.category}</td>
@@ -1337,7 +1337,7 @@ export default function AdminPanel({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/5">
-                  {state.financialRecords.map(rec => (
+                  {state.financialRecords.length === 0 ? <tr><td colSpan={4} className="p-8 text-center text-gray-500">Ainda não existem movimentos financeiros registados.</td></tr> : state.financialRecords.map(rec => (
                     <tr key={rec.id}>
                       <td className="p-4 font-medium text-white">{rec.description}</td>
                       <td className="p-4 text-gray-400">{rec.category}</td>
@@ -1372,7 +1372,7 @@ export default function AdminPanel({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/5">
-                  {state.customers.map(cust => (
+                  {state.customers.length === 0 ? <tr><td colSpan={7} className="p-8 text-center text-gray-500">Ainda não existem clientes registados.</td></tr> : state.customers.map(cust => (
                     <tr key={cust.id}>
                       <td className="p-4 font-semibold text-white">{cust.name}</td>
                       <td className="p-4 text-gray-400">{cust.email}</td>
@@ -1402,7 +1402,7 @@ export default function AdminPanel({
             <div className="bg-zinc-950 border border-white/5 rounded-2xl p-6 space-y-6">
               <h3 className="text-sm font-semibold uppercase text-gray-400">Cupons de Desconto Ativos</h3>
               <div className="space-y-3">
-                {state.coupons.map(coupon => (
+                {state.coupons.length === 0 ? <p className="text-xs text-gray-500 py-6">Ainda não existem cupões registados.</p> : state.coupons.map(coupon => (
                   <div key={coupon.code} className="bg-black border border-white/5 p-4 rounded-xl flex justify-between items-center">
                     <div className="space-y-1">
                       <span className="text-sm font-bold text-amber-500 font-mono tracking-widest">{coupon.code}</span>
