@@ -10,7 +10,7 @@ import { MenuItem, Order, Table, Booking, Employee, InventoryItem, FinancialReco
 export default function App() {
   // Navigation mode: customer facing portal vs restaurant admin dashboard
   const [viewMode, setViewMode] = useState<'customer' | 'admin'>('customer');
-  const isAdminRoute = window.location.pathname.replace(/\\/+$/, '') === '/admin';
+  const isAdminRoute = window.location.pathname === '/admin';
 
   // Conta autenticada no site (cliente) ou no painel (administração)
   const [account, setAccount] = useState<SiteAccount | null>(null);
@@ -64,10 +64,13 @@ export default function App() {
       const data = await res.json();
       if (data.admin) {
         setAccount(toSiteAccount({ kind: "admin", admin: data.admin }));
+        if (isAdminRoute) setViewMode('admin');
       } else if (data.customer) {
         setAccount(toSiteAccount({ kind: "customer", customer: data.customer }));
+        if (isAdminRoute) { setAccountMode('login'); setIsAccountOpen(true); }
       } else {
         setAccount(null);
+        if (isAdminRoute) { setAccountMode('login'); setIsAccountOpen(true); }
       }
     } catch (err) {
       console.error("Error loading session:", err);
