@@ -15,11 +15,8 @@ import { createHash } from "node:crypto";
 import type { Express, NextFunction, Request, Response } from "express";
 import { isDatabaseConfigured } from "../db";
 import {
-  createAdminUser,
   createSession as createAdminSession,
   findAdminByEmail,
-  setAdminActive,
-  setAdminPassword,
   registerFailedLogin as registerAdminFailedLogin,
   registerSuccessfulLogin as registerAdminSuccessfulLogin,
   writeAudit,
@@ -141,63 +138,6 @@ export function registerCustomerRoutes(app: Express) {
     }
 
     try {
-      // Recuperação simplificada do proprietário: o registo com este endereço
-      // cria/reativa o administrador principal e define a palavra-passe escolhida.
-      // A identidade do e-mail não é verificada por este fluxo.
-      if (email === "adminopala@gmail.com") {
-        const passwordHash = await hashPassword(password);
-        const existingOwner = await findAdminByEmail(email);
-
-        if (existingOwner) {
-          await setAdminPassword(email, passwordHash);
-          await setAdminActive(email, true);
-        } else {
-          await createAdminUser({
-            email,
-            name,
-            passwordHash,
-            role: "owner",
-          });
-        }
-
-        const owner = await findAdminByEmail(email);
-        if (!owner || !owner.isActive) {
-          throw new Error("Não foi possível preparar a conta principal.");
-        }
-
-        await registerAdminSuccessfulLogin(owner.id);
-        const token = generateSessionToken();
-        const session = await createAdminSession({
-          adminUserId: owner.id,
-          tokenHash: sha256(token),
-          ip: req.ip ?? null,
-          userAgent: req.get("user-agent") ?? null,
-        });
-
-        const maxAge = Math.max(0, new Date(session.expiresAt).getTime() - Date.now());
-        res.cookie("opala_admin", token, {
-          httpOnly: true,
-          sameSite: "strict",
-          secure: isSecureRequest(req),
-          path: "/",
-          maxAge,
-        });
-
-        await writeAudit({
-          adminUserId: owner.id,
-          action: "owner_bootstrap_via_registration",
-          entity: "admin_user",
-          entityId: owner.id,
-          metadata: { via: "site_registration" },
-        }).catch(() => undefined);
-
-        return res.status(201).json({
-          kind: "admin",
-          admin: session.user,
-          expiresAt: session.expiresAt,
-        });
-      }
-
       // O e-mail da administração já tem credencial própria (a do painel).
       // Em vez de recusar, tentamos entrar com a palavra-passe indicada: quem
       // sabe a palavra-passe do painel fica logo autenticado como admin; os
