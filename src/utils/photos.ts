@@ -31,7 +31,7 @@ const stockFiles = import.meta.glob("../assets/pratos-banco/*.{jpg,jpeg,png,webp
 }) as Record<string, string>;
 
 // Mude para false para esconder a nota "Imagem ilustrativa" também nas fotos de banco de imagens.
-export const SHOW_STOCK_LABEL = true;
+export const SHOW_STOCK_LABEL = false;
 
 const fileName = (path: string) => path.split("/").pop()!.replace(/\.[a-z]+$/i, "");
 

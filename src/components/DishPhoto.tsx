@@ -6,12 +6,12 @@ type Props = {
   item: Pick<MenuItem, "id" | "name" | "image" | "category">;
   className?: string;
   fade?: boolean;       // esbate o fundo da foto no corpo do cartão
-  showLabel?: boolean;  // mostra "Imagem ilustrativa" quando não é foto própria
+  showLabel?: boolean;  // (sem efeito) a nota "Imagem ilustrativa" foi removida
   iconSize?: string;
 };
 
-export default function DishPhoto({ item, className = "", fade = false, showLabel = false, iconSize = "w-12 h-12" }: Props) {
-  const { src, real, fit } = getDishPhoto(item);
+export default function DishPhoto({ item, className = "", fade = false, iconSize = "w-12 h-12" }: Props) {
+  const { src, fit } = getDishPhoto(item);
   const Icon = item.category === "bebidas" ? Wine : UtensilsCrossed;
 
   return (
@@ -32,9 +32,6 @@ export default function DishPhoto({ item, className = "", fade = false, showLabe
         </div>
       )}
       {fade && <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent pointer-events-none" />}
-      {showLabel && src && !real && (
-        <span className="absolute bottom-2 right-4 text-[8px] uppercase tracking-[0.2em] text-ink/50">Imagem ilustrativa</span>
-      )}
     </div>
   );
 }
