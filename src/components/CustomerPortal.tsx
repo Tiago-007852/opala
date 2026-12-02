@@ -349,7 +349,7 @@ export default function CustomerPortal({
           </button>
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2.5 sm:gap-4">
           {/* Conta do site: entrar / criar conta · ou painel, se for a administração */}
           {account ? (
             <div className="flex items-center gap-1.5">
@@ -382,10 +382,10 @@ export default function CustomerPortal({
             <button
               id="btn-account"
               onClick={() => onOpenAccount('login')}
-              className="btn-ghost text-[10px] uppercase tracking-[0.18em] px-4 py-2.5 rounded-full flex items-center gap-1.5 font-semibold"
+              className="btn-ghost text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.18em] px-3.5 sm:px-4 py-2.5 rounded-full flex items-center gap-1.5 font-semibold whitespace-nowrap"
             >
               <UserRound className="w-3.5 h-3.5 text-brand-deep" />
-              <span className="hidden sm:inline">Entrar</span>
+              <span>Entrar</span>
             </button>
           )}
 
@@ -416,7 +416,7 @@ export default function CustomerPortal({
       </header>
 
       {/* Mobile navigation (o menu do topo só aparece em ecrãs grandes) */}
-      <nav className="md:hidden sticky top-[73px] z-30 bg-white/95 backdrop-blur-md border-b border-line flex gap-2 overflow-x-auto px-4 py-2.5 text-[10px] uppercase tracking-widest font-bold">
+      <nav className="md:hidden sticky top-[73px] z-30 bg-white/95 backdrop-blur-md border-b border-line grid grid-cols-4 gap-1.5 px-3 py-2.5 text-[10px] uppercase tracking-[0.04em] min-[400px]:tracking-wider font-bold">
         {([
           { id: 'home', label: 'Início' },
           { id: 'menu', label: 'Cardápio' },
@@ -426,7 +426,7 @@ export default function CustomerPortal({
           <button
             key={t.id}
             onClick={() => setActiveTab(t.id)}
-            className={`px-4 py-2 rounded-full whitespace-nowrap border transition-all ${
+            className={`min-w-0 px-1 py-2 rounded-full whitespace-nowrap text-center leading-none border transition-all ${
               activeTab === t.id ? 'btn-primary text-white border-transparent' : 'bg-white text-ink/60 border-line'
             }`}
           >
@@ -524,16 +524,16 @@ export default function CustomerPortal({
                         <img
                           src={cover}
                           alt=""
-                          loading="lazy"
-                          className="absolute -right-8 top-1/2 -translate-y-1/2 h-[150%] w-auto max-w-none transition-transform duration-700 group-hover:scale-110 group-hover:-rotate-3"
-                          style={{ WebkitMaskImage: 'radial-gradient(circle at center, #000 52%, transparent 70%)', maskImage: 'radial-gradient(circle at center, #000 52%, transparent 70%)' }}
+                          decoding="async"
+                          className="absolute right-0 inset-y-0 h-full w-[62%] object-cover transition-transform duration-700 group-hover:scale-110"
+                          style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 45%)', maskImage: 'linear-gradient(to right, transparent 0%, #000 45%)' }}
                         />
                       ) : (
                         <div className="absolute right-6 top-1/2 -translate-y-1/2 w-24 h-24 rounded-full border border-brand/30 flex items-center justify-center text-brand-deep/70">
                           {cat.id === 'bebidas' ? <Wine className="w-10 h-10" strokeWidth={1.2} /> : <UtensilsCrossed className="w-10 h-10" strokeWidth={1.2} />}
                         </div>
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-r from-white via-white/70 to-transparent" />
                       <div className="relative h-full p-6 flex flex-col justify-end">
                         <span className="block text-2xl font-serif text-ink group-hover:text-brand-deep transition-colors leading-tight max-w-[60%] font-medium">{cat.label}</span>
                         <span className="text-[10px] uppercase tracking-widest text-ink/60 flex items-center gap-1 mt-2">
