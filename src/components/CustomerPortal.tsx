@@ -3,6 +3,7 @@ import DishPhoto from "./DishPhoto";
 import MenuCard from "./MenuCard";
 import DrinksMenu from "./DrinksMenu";
 import Ornament from "./Ornament";
+import FeaturedCarousel from "./FeaturedCarousel";
 import { categories } from "../data/categories";
 import { getCategoryCover } from "../utils/photos";
 import { restaurant, whatsappLink, welcomeParagraphs, farewellParagraphs } from "../data/restaurant";
@@ -502,6 +503,13 @@ export default function CustomerPortal({
                 </motion.div>
               </div>
             </section>
+
+            {/* Carrossel de destaques */}
+            <FeaturedCarousel
+              items={state.menuItems}
+              onOpen={setSelectedProduct}
+              onSeeCategory={(id) => { setActiveTab('menu'); setSelectedCategory(id); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            />
 
             {/* Categorias */}
             <section className="py-16 px-6 max-w-6xl mx-auto">
