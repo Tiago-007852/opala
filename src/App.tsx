@@ -282,9 +282,9 @@ export default function App() {
         <button 
           id="btn-toggle-view"
           onClick={() => setViewMode(viewMode === 'customer' ? 'admin' : 'customer')}
-          className="bg-zinc-950/90 hover:bg-black text-amber-500 hover:text-amber-400 border border-amber-500/30 p-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition-all text-xs tracking-wider font-semibold group backdrop-blur-md"
+          className="bg-white/90 hover:bg-white text-brand-deep hover:text-brand-deep border border-brand/30 p-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition-all text-xs tracking-wider font-semibold group backdrop-blur-md"
         >
-          <ArrowLeftRight className="w-4 h-4 text-amber-500 group-hover:rotate-180 transition-transform duration-500" />
+          <ArrowLeftRight className="w-4 h-4 text-brand-deep group-hover:rotate-180 transition-transform duration-500" />
           <span>Alternar para {viewMode === 'customer' ? 'PAINEL SAAS (ADMIN)' : 'PORTAL CLIENTE'}</span>
         </button>
       </div>

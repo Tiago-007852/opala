@@ -40,7 +40,7 @@ export function toSiteAccount(payload: any): SiteAccount | null {
 }
 
 const inputClass =
-  "w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-gold/60 transition-colors";
+  "w-full bg-brand-mist border border-line rounded-xl px-4 py-3 text-sm text-ink placeholder-ink/35 focus:outline-none focus:border-brand/60 transition-colors";
 
 export default function AccountModal({ open, mode, onClose, onAuthenticated, onSwitchMode }: AccountModalProps) {
   const [email, setEmail] = useState("");
@@ -135,7 +135,7 @@ export default function AccountModal({ open, mode, onClose, onAuthenticated, onS
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-ink/35 backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
@@ -144,25 +144,25 @@ export default function AccountModal({ open, mode, onClose, onAuthenticated, onS
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.25 }}
             onClick={(event) => event.stopPropagation()}
-            className="relative w-full max-w-md bg-[#0d0d0d] border border-white/10 rounded-3xl p-8 shadow-2xl"
+            className="relative w-full max-w-md bg-brand-mist border border-line rounded-3xl p-8 shadow-2xl"
             id="account-modal"
           >
             <button
               onClick={onClose}
               aria-label="Fechar"
-              className="absolute top-5 right-5 text-white/40 hover:text-white transition-colors"
+              className="absolute top-5 right-5 text-ink/50 hover:text-ink transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-gold/80 font-semibold">
+            <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-brand-deep/80 font-semibold">
               <ShieldCheck className="w-3.5 h-3.5" />
               Conta Opala
             </div>
-            <h2 className="mt-3 font-serif text-2xl text-white">
+            <h2 className="mt-3 font-serif text-2xl text-ink">
               {mode === "login" ? "Entrar na sua conta" : "Criar conta"}
             </h2>
-            <p className="mt-2 text-xs text-white/50 leading-relaxed">
+            <p className="mt-2 text-xs text-ink/60 leading-relaxed">
               {mode === "login"
                 ? "As suas reservas e pedidos ficam ligados ao mesmo perfil."
                 : "Guarde os seus dados uma vez — as reservas passam a vir preenchidas."}
@@ -171,7 +171,7 @@ export default function AccountModal({ open, mode, onClose, onAuthenticated, onS
             <form onSubmit={submit} className="mt-7 space-y-4">
               {mode === "register" && (
                 <div>
-                  <label htmlFor="account-name" className="block text-[10px] uppercase tracking-[0.2em] text-white/50 mb-2">
+                  <label htmlFor="account-name" className="block text-[10px] uppercase tracking-[0.2em] text-ink/60 mb-2">
                     Nome completo
                   </label>
                   <input
@@ -187,7 +187,7 @@ export default function AccountModal({ open, mode, onClose, onAuthenticated, onS
               )}
 
               <div>
-                <label htmlFor="account-email" className="block text-[10px] uppercase tracking-[0.2em] text-white/50 mb-2">
+                <label htmlFor="account-email" className="block text-[10px] uppercase tracking-[0.2em] text-ink/60 mb-2">
                   E-mail
                 </label>
                 <input
@@ -204,7 +204,7 @@ export default function AccountModal({ open, mode, onClose, onAuthenticated, onS
 
               {mode === "register" && (
                 <div>
-                  <label htmlFor="account-phone" className="block text-[10px] uppercase tracking-[0.2em] text-white/50 mb-2">
+                  <label htmlFor="account-phone" className="block text-[10px] uppercase tracking-[0.2em] text-ink/60 mb-2">
                     Telefone
                   </label>
                   <input
@@ -219,7 +219,7 @@ export default function AccountModal({ open, mode, onClose, onAuthenticated, onS
               )}
 
               <div>
-                <label htmlFor="account-password" className="block text-[10px] uppercase tracking-[0.2em] text-white/50 mb-2">
+                <label htmlFor="account-password" className="block text-[10px] uppercase tracking-[0.2em] text-ink/60 mb-2">
                   Palavra-passe
                 </label>
                 <div className="relative">
@@ -237,7 +237,7 @@ export default function AccountModal({ open, mode, onClose, onAuthenticated, onS
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? "Esconder palavra-passe" : "Mostrar palavra-passe"}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-ink/50 hover:text-ink transition-colors"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -245,14 +245,14 @@ export default function AccountModal({ open, mode, onClose, onAuthenticated, onS
               </div>
 
               {notice && (
-                <div className="flex items-start gap-2 text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-xl px-4 py-3">
+                <div className="flex items-start gap-2 text-xs text-brand-deep bg-brand/10 border border-brand/20 rounded-xl px-4 py-3">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{notice}</span>
                 </div>
               )}
 
               {error && (
-                <div className="flex items-start gap-2 text-xs text-red-300 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3">
+                <div className="flex items-start gap-2 text-xs text-red-600 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{error}</span>
                 </div>
@@ -262,25 +262,25 @@ export default function AccountModal({ open, mode, onClose, onAuthenticated, onS
                 type="submit"
                 disabled={busy}
                 id="account-submit"
-                className="w-full flex items-center justify-center gap-2 bg-gold text-black font-semibold text-xs uppercase tracking-[0.2em] py-3.5 rounded-xl hover:bg-amber-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full flex items-center justify-center gap-2 btn-primary text-white font-semibold text-xs uppercase tracking-[0.2em] py-3.5 rounded-xl hover:bg-brand-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {mode === "login" ? <LogIn className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
                 {busy ? "A processar…" : mode === "login" ? "Entrar" : "Criar conta"}
               </button>
             </form>
 
-            <div className="mt-6 text-center text-xs text-white/50">
+            <div className="mt-6 text-center text-xs text-ink/60">
               {mode === "login" ? (
                 <>
                   Ainda não tem conta?{" "}
-                  <button onClick={() => onSwitchMode("register")} className="text-gold hover:underline font-medium">
+                  <button onClick={() => onSwitchMode("register")} className="text-brand-deep hover:underline font-medium">
                     Criar agora
                   </button>
                 </>
               ) : (
                 <>
                   Já tem conta?{" "}
-                  <button onClick={() => onSwitchMode("login")} className="text-gold hover:underline font-medium">
+                  <button onClick={() => onSwitchMode("login")} className="text-brand-deep hover:underline font-medium">
                     Entrar
                   </button>
                 </>
@@ -288,7 +288,7 @@ export default function AccountModal({ open, mode, onClose, onAuthenticated, onS
             </div>
 
             {mode === "register" && (
-              <p className="mt-4 flex items-start gap-2 text-[10px] leading-relaxed text-white/35">
+              <p className="mt-4 flex items-start gap-2 text-[10px] leading-relaxed text-ink/50">
                 <CheckCircle2 className="w-3 h-3 shrink-0 mt-0.5" />
                 Contas do site não dão acesso ao painel de gestão.
               </p>

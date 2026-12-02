@@ -1,21 +1,139 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 @import "tailwindcss";
 
+/*
+ * Paleta Opala — branco & azul clarinho
+ * brand       → azul do logótipo e dos destaques
+ * brand-deep  → o mesmo azul, mais profundo, para texto pequeno sobre branco (contraste AA)
+ * brand-soft / brand-mist → fundos suaves de secções, chips e cartões
+ * ink         → texto principal (azul-marinho quase preto, mais elegante que o preto puro)
+ * line        → linhas e contornos discretos
+ */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-serif: "Cormorant Garamond", Georgia, serif;
-  --color-gold: #FFB800;
-  --color-gold-hover: #E6A600;
+
+  --color-brand: #5AA6E3;
+  --color-brand-hover: #4694D6;
+  --color-brand-light: #8EC4EE;
+  --color-brand-deep: #2B72B5;
+  --color-brand-soft: #E8F3FC;
+  --color-brand-mist: #F5F9FD;
+  --color-ink: #0F1E30;
+  --color-line: #E4ECF4;
 }
 
-/* Base style tweaks for Sleek Interface */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: #0A0A0A;
-  color: #F2F2F2;
+  background-color: #FFFFFF;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+/* Botão principal: azul com brilho subtil e reflexo ao passar o rato */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  background-image: linear-gradient(135deg, #7DBBEB 0%, var(--color-brand) 45%, #3F8CCD 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 14px 30px -12px rgba(43, 114, 181, 0.55);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: saturate(1.08);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 20px 38px -14px rgba(43, 114, 181, 0.65);
+}
+.btn-primary:hover::after {
+  transform: translateX(120%);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Botão secundário: vidro claro com contorno azul */
+.btn-ghost {
+  color: var(--color-ink);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand-deep);
+  background: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px -18px rgba(43, 114, 181, 0.45);
+}
+
+/* Cartões premium: branco, contorno fino e sombra azulada muito suave */
+.card-premium {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 1px 2px rgba(15, 30, 48, 0.04), 0 18px 40px -26px rgba(43, 114, 181, 0.35);
+}
+
+/* Sublinhado animado da navegação */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-brand-light), var(--color-brand-deep));
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
+  width: 100%;
+}
+
+/* Texto com gradiente azul para destaques de títulos */
+.text-gradient-brand {
+  background-image: linear-gradient(120deg, #8EC4EE 0%, var(--color-brand) 40%, var(--color-brand-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fundo da página com padrão de ícones em azul muito suave */
+.bg-pattern-soft {
+  background-image: url('/img/fundo-icones-claro.jpg');
+  background-size: 420px;
 }
 
 .sleek-glow {
-  background: radial-gradient(circle at 50% 50%, rgba(197, 160, 89, 0.08) 0%, transparent 70%);
+  background: radial-gradient(circle at 50% 50%, rgba(90, 166, 227, 0.10) 0%, transparent 70%);
 }
-

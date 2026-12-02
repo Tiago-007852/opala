@@ -41,32 +41,32 @@ import {
 import { MenuItem, CartItem, Order, Table, Booking, SiteAccount } from "../types";
 
 const MenuSkeleton = () => (
-  <div className="bg-white/5 border border-white/5 rounded-3xl overflow-hidden flex flex-col justify-between h-[450px] animate-pulse">
+  <div className="bg-brand-mist border border-line rounded-3xl overflow-hidden flex flex-col justify-between h-[450px] animate-pulse">
     <div>
       {/* Image placeholder */}
-      <div className="h-56 bg-white/5 relative">
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+      <div className="h-56 bg-brand-mist relative">
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-soft via-brand-mist/40 to-transparent" />
         <div className="absolute top-4 left-4 flex gap-1.5">
-          <div className="h-5 w-16 bg-white/10 rounded-full" />
-          <div className="h-5 w-12 bg-white/10 rounded-full" />
+          <div className="h-5 w-16 bg-brand-soft rounded-full" />
+          <div className="h-5 w-12 bg-brand-soft rounded-full" />
         </div>
       </div>
       {/* Content */}
       <div className="p-6 space-y-3">
         <div className="flex justify-between items-start gap-4">
-          <div className="h-6 bg-white/10 rounded w-2/3" />
-          <div className="h-6 bg-amber-500/10 rounded w-1/4" />
+          <div className="h-6 bg-brand-soft rounded w-2/3" />
+          <div className="h-6 bg-brand/10 rounded w-1/4" />
         </div>
         <div className="space-y-2 pt-2">
-          <div className="h-3.5 bg-white/5 rounded w-full" />
-          <div className="h-3.5 bg-white/5 rounded w-5/6" />
+          <div className="h-3.5 bg-brand-mist rounded w-full" />
+          <div className="h-3.5 bg-brand-mist rounded w-5/6" />
         </div>
       </div>
     </div>
     {/* Footer */}
-    <div className="px-6 pb-6 pt-2 border-t border-white/5 flex justify-between items-center">
-      <div className="h-3.5 w-24 bg-white/10 rounded" />
-      <div className="h-8 w-24 bg-white/15 rounded-full" />
+    <div className="px-6 pb-6 pt-2 border-t border-line flex justify-between items-center">
+      <div className="h-3.5 w-24 bg-brand-soft rounded" />
+      <div className="h-8 w-24 bg-brand-soft rounded-full" />
     </div>
   </div>
 );
@@ -282,24 +282,25 @@ export default function CustomerPortal({
   });
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-[#F2F2F2] font-sans selection:bg-gold selection:text-black relative overflow-x-clip">
+    <div className="min-h-screen bg-white text-ink font-sans selection:bg-brand selection:text-white relative overflow-x-clip">
       
       {/* Sleek Theme Ambient Glows */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-gold opacity-5 rounded-full blur-[120px]"></div>
-        <div className="absolute bottom-[-5%] left-[-5%] w-[400px] h-[400px] bg-gold opacity-10 rounded-full blur-[100px]"></div>
+        <div className="absolute top-[-8%] right-[-12%] w-[620px] h-[620px] bg-brand-light opacity-25 rounded-full blur-[140px]"></div>
+        <div className="absolute top-[40%] left-[-10%] w-[420px] h-[420px] bg-brand-soft opacity-80 rounded-full blur-[120px]"></div>
       </div>
 
       {/* Table Welcome Banner */}
       {tableId && (
-        <div id="table-banner" className="relative z-10 bg-gradient-to-r from-gold/10 via-gold/20 to-gold/10 border-b border-gold/30 py-3 px-4 text-center text-sm font-medium tracking-wide flex items-center justify-center gap-2">
-          <Sparkles className="w-4 h-4 text-gold animate-pulse" />
-          <span>Atendimento digital ativo. Você está na <span className="text-gold font-bold underline">Mesa {tableId}</span>. Todos os pedidos serão associados à sua mesa.</span>
+        <div id="table-banner" className="relative z-10 bg-gradient-to-r from-brand/10 via-brand/20 to-brand/10 border-b border-brand/30 py-3 px-4 text-center text-sm font-medium tracking-wide flex items-center justify-center gap-2">
+          <Sparkles className="w-4 h-4 text-brand-deep animate-pulse" />
+          <span>Atendimento digital ativo. Você está na <span className="text-brand-deep font-bold underline">Mesa {tableId}</span>. Todos os pedidos serão associados à sua mesa.</span>
         </div>
       )}
 
       {/* Header / Nav */}
-      <header className="sticky top-0 z-40 bg-[#0A0A0A]/85 backdrop-blur-md border-b border-white/5 py-4 px-6 md:px-12 flex justify-between items-center transition-all">
+      <header className="sticky top-0 z-40 bg-white/75 backdrop-blur-xl backdrop-saturate-150 border-b border-line/80 shadow-[0_10px_30px_-24px_rgba(15,30,48,0.35)] py-4 px-6 md:px-12 flex justify-between items-center transition-all">
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-brand/60 to-transparent" />
         <button
           id="header-logo"
           onClick={() => setActiveTab('home')}
@@ -309,36 +310,40 @@ export default function CustomerPortal({
           <img
             src="/img/logo.png"
             alt="Opala, Lda"
-            className="absolute top-0 left-6 md:left-12 h-[68px] md:h-[112px] w-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.55)]"
+            className="absolute top-0 left-6 md:left-12 h-[68px] md:h-[112px] w-auto drop-shadow-[0_14px_22px_rgba(43,114,181,0.35)]"
           />
         </button>
 
-        <nav className="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] font-medium text-white/60">
+        <nav className="hidden md:flex items-center gap-8 text-[11px] uppercase tracking-[0.24em] font-semibold text-ink/55">
           <button 
             id="nav-home"
             onClick={() => setActiveTab('home')} 
-            className={`hover:text-white transition-colors py-1 relative ${activeTab === 'home' ? 'text-white border-b border-gold' : ''}`}
+            data-active={activeTab === 'home'}
+            className={`nav-link hover:text-ink transition-colors py-1 ${activeTab === 'home' ? 'text-ink' : ''}`}
           >
             HOME
           </button>
           <button 
             id="nav-menu"
             onClick={() => setActiveTab('menu')} 
-            className={`hover:text-white transition-colors py-1 relative ${activeTab === 'menu' ? 'text-white border-b border-gold' : ''}`}
+            data-active={activeTab === 'menu'}
+            className={`nav-link hover:text-ink transition-colors py-1 ${activeTab === 'menu' ? 'text-ink' : ''}`}
           >
             CARDÁPIO DIGITAL
           </button>
           <button 
             id="nav-booking"
             onClick={() => setActiveTab('booking')} 
-            className={`hover:text-white transition-colors py-1 relative ${activeTab === 'booking' ? 'text-white border-b border-gold' : ''}`}
+            data-active={activeTab === 'booking'}
+            className={`nav-link hover:text-ink transition-colors py-1 ${activeTab === 'booking' ? 'text-ink' : ''}`}
           >
             RESERVAS
           </button>
           <button 
             id="nav-about"
             onClick={() => setActiveTab('about')} 
-            className={`hover:text-white transition-colors py-1 relative ${activeTab === 'about' ? 'text-white border-b border-gold' : ''}`}
+            data-active={activeTab === 'about'}
+            className={`nav-link hover:text-ink transition-colors py-1 ${activeTab === 'about' ? 'text-ink' : ''}`}
           >
             A NOSSA CASA
           </button>
@@ -352,14 +357,14 @@ export default function CustomerPortal({
                 <button
                   id="btn-open-admin"
                   onClick={onOpenAdminPanel}
-                  className="bg-gold/10 border border-gold/40 text-gold text-[10px] uppercase tracking-wider px-3.5 py-2 rounded-full flex items-center gap-1.5 hover:bg-gold/20 transition-all font-semibold"
+                  className="bg-brand/10 border border-brand/40 text-brand-deep text-[10px] uppercase tracking-wider px-3.5 py-2 rounded-full flex items-center gap-1.5 hover:bg-brand/20 transition-all font-semibold"
                 >
                   <ShieldIcon className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Painel Admin</span>
                 </button>
               ) : (
-                <span className="hidden lg:flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-white/60 px-2">
-                  <UserRound className="w-3.5 h-3.5 text-gold" />
+                <span className="hidden lg:flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-ink/65 px-2">
+                  <UserRound className="w-3.5 h-3.5 text-brand-deep" />
                   {account.name.split(' ')[0]}
                 </span>
               )}
@@ -368,7 +373,7 @@ export default function CustomerPortal({
                 onClick={onLogout}
                 title="Sair da conta"
                 aria-label="Sair da conta"
-                className="bg-white/5 hover:bg-white/10 p-2.5 rounded-full border border-white/10 hover:border-white/20 transition-all text-white/60 hover:text-white flex items-center justify-center"
+                className="bg-brand-mist hover:bg-brand-soft p-2.5 rounded-full border border-line hover:border-ink/20 transition-all text-ink/65 hover:text-ink flex items-center justify-center"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -377,9 +382,9 @@ export default function CustomerPortal({
             <button
               id="btn-account"
               onClick={() => onOpenAccount('login')}
-              className="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-gold/40 text-white/80 hover:text-white text-[10px] uppercase tracking-wider px-3.5 py-2 rounded-full flex items-center gap-1.5 transition-all font-semibold"
+              className="btn-ghost text-[10px] uppercase tracking-[0.18em] px-4 py-2.5 rounded-full flex items-center gap-1.5 font-semibold"
             >
-              <UserRound className="w-3.5 h-3.5 text-gold" />
+              <UserRound className="w-3.5 h-3.5 text-brand-deep" />
               <span className="hidden sm:inline">Entrar</span>
             </button>
           )}
@@ -388,9 +393,9 @@ export default function CustomerPortal({
             <button 
               id="btn-track-order"
               onClick={() => setIsTrackingOpen(true)}
-              className="bg-gold/10 border border-gold/30 text-gold text-[10px] uppercase tracking-wider px-3.5 py-2 rounded-full flex items-center gap-1.5 hover:bg-gold/20 transition-all font-semibold"
+              className="bg-brand/10 border border-brand/30 text-brand-deep text-[10px] uppercase tracking-wider px-3.5 py-2 rounded-full flex items-center gap-1.5 hover:bg-brand/20 transition-all font-semibold"
             >
-              <Clock className="w-3 h-3 animate-spin text-gold" />
+              <Clock className="w-3 h-3 animate-spin text-brand-deep" />
               <span>Acompanhar Pedido</span>
             </button>
           )}
@@ -398,11 +403,11 @@ export default function CustomerPortal({
           <button 
             id="btn-cart"
             onClick={() => setIsCartOpen(true)}
-            className="relative bg-white/5 hover:bg-white/10 p-2.5 rounded-full border border-white/10 hover:border-white/20 transition-all text-gold flex items-center justify-center"
+            className="relative btn-primary p-2.5 rounded-full flex items-center justify-center"
           >
             <ShoppingBag className="w-5 h-5" />
             {cart.length > 0 && (
-              <span className="absolute -top-1 -right-1 bg-gold text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+              <span className="absolute -top-1.5 -right-1.5 bg-ink text-white text-[10px] font-bold min-w-5 h-5 px-1 rounded-full flex items-center justify-center ring-2 ring-white">
                 {cart.length}
               </span>
             )}
@@ -411,7 +416,7 @@ export default function CustomerPortal({
       </header>
 
       {/* Mobile navigation (o menu do topo só aparece em ecrãs grandes) */}
-      <nav className="md:hidden sticky top-[73px] z-30 bg-[#0A0A0A]/95 backdrop-blur-md border-b border-white/5 flex gap-2 overflow-x-auto px-4 py-2.5 text-[10px] uppercase tracking-widest font-bold">
+      <nav className="md:hidden sticky top-[73px] z-30 bg-white/95 backdrop-blur-md border-b border-line flex gap-2 overflow-x-auto px-4 py-2.5 text-[10px] uppercase tracking-widest font-bold">
         {([
           { id: 'home', label: 'Início' },
           { id: 'menu', label: 'Cardápio' },
@@ -422,7 +427,7 @@ export default function CustomerPortal({
             key={t.id}
             onClick={() => setActiveTab(t.id)}
             className={`px-4 py-2 rounded-full whitespace-nowrap border transition-all ${
-              activeTab === t.id ? 'bg-gold text-black border-gold' : 'bg-white/5 text-white/60 border-white/5'
+              activeTab === t.id ? 'btn-primary text-white border-transparent' : 'bg-white text-ink/60 border-line'
             }`}
           >
             {t.label}
@@ -431,15 +436,16 @@ export default function CustomerPortal({
       </nav>
 
       {/* Main Content Areas */}
-      <main className="pb-24">
+      <main className="pb-16">
         
         {/* TAB: HOME */}
         {activeTab === 'home' && (
           <div id="tab-home">
             {/* Hero */}
             <section className="relative overflow-hidden">
-              <div className="absolute inset-0 z-0 opacity-60" style={{ backgroundImage: "url('/img/fundo-icones.jpg')", backgroundSize: '420px' }} />
-              <div className="absolute inset-0 z-0 bg-gradient-to-b from-black/30 via-transparent to-[#0A0A0A]" />
+              <div className="absolute inset-0 z-0 bg-pattern-soft opacity-70" />
+              <div className="absolute inset-0 z-0 bg-gradient-to-b from-brand-soft/70 via-white/40 to-white" />
+              <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[420px] z-0 bg-brand-light/30 rounded-full blur-[120px]" />
               <div className="relative z-10 max-w-6xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
@@ -447,17 +453,20 @@ export default function CustomerPortal({
                   transition={{ duration: 0.8 }}
                   className="space-y-6 text-center md:text-left"
                 >
-                  <h1 className="text-5xl md:text-7xl leading-[1.1] text-white" style={{ fontFamily: "'Dancing Script', cursive" }}>
-                    Seja bem-vindo <span className="text-gold">à nossa casa!</span>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-white/80 backdrop-blur px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.3em] text-brand-deep shadow-[0_8px_24px_-16px_rgba(43,114,181,0.6)]">
+                    <Sparkles className="w-3.5 h-3.5" /> Restaurante Opala
+                  </span>
+                  <h1 className="text-5xl md:text-7xl leading-[1.1] text-ink" style={{ fontFamily: "'Dancing Script', cursive" }}>
+                    Seja bem-vindo <span className="text-gradient-brand">à nossa casa!</span>
                   </h1>
-                  <p className="text-base md:text-lg font-light text-white/70 max-w-lg mx-auto md:mx-0 leading-relaxed">
+                  <p className="text-base md:text-lg font-light text-ink/65 max-w-lg mx-auto md:mx-0 leading-relaxed">
                     Sente-se, relaxe, escolha com calma e permita-se desfrutar. Faça o seu pedido e desfrute!
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                     <button
                       id="hero-menu"
                       onClick={() => setActiveTab('menu')}
-                      className="bg-gold hover:bg-gold-hover text-black font-bold py-4 px-8 rounded-full transition-all tracking-widest text-[11px] uppercase flex items-center justify-center gap-2 shadow-lg shadow-gold/20"
+                      className="btn-primary text-white font-bold py-4 px-8 rounded-full transition-all tracking-widest text-[11px] uppercase flex items-center justify-center gap-2 "
                     >
                       Ver Cardápio
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -467,9 +476,9 @@ export default function CustomerPortal({
                       href={whatsappLink()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-white/5 backdrop-blur-md text-white border border-white/10 hover:border-gold/40 hover:bg-white/10 font-bold py-4 px-8 rounded-full transition-all tracking-widest text-[11px] uppercase flex items-center justify-center gap-2"
+                      className="btn-ghost font-bold py-4 px-8 rounded-full tracking-widest text-[11px] uppercase flex items-center justify-center gap-2"
                     >
-                      <MessageCircle className="w-4 h-4 text-gold" />
+                      <MessageCircle className="w-4 h-4 text-brand-deep" />
                       Pedir no WhatsApp
                     </a>
                   </div>
@@ -481,11 +490,15 @@ export default function CustomerPortal({
                   transition={{ duration: 0.8, delay: 0.15 }}
                   className="hidden md:block"
                 >
-                  <img
-                    src="/img/capa.jpg"
-                    alt="Menú Opala"
-                    className="w-full max-w-sm mx-auto rounded-2xl border border-gold/30 shadow-2xl shadow-black/60"
-                  />
+                  <div className="relative max-w-sm mx-auto">
+                    <div aria-hidden="true" className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-brand-light/50 via-white to-brand/30 blur-2xl" />
+                    <div aria-hidden="true" className="absolute -inset-3 rounded-[1.75rem] border border-brand/20" />
+                    <img
+                      src="/img/capa.jpg"
+                      alt="Menú Opala"
+                      className="relative w-full rounded-3xl border border-white shadow-[0_40px_80px_-30px_rgba(43,114,181,0.55)]"
+                    />
+                  </div>
                 </motion.div>
               </div>
             </section>
@@ -493,7 +506,7 @@ export default function CustomerPortal({
             {/* Categorias */}
             <section className="py-16 px-6 max-w-6xl mx-auto">
               <div className="text-center mb-10">
-                <span className="text-gold text-xs uppercase tracking-[0.3em] font-semibold block mb-2">O nosso cardápio</span>
+                <span className="text-brand-deep text-xs uppercase tracking-[0.3em] font-semibold block mb-2">O nosso cardápio</span>
                 <h2 className="text-3xl md:text-4xl font-serif tracking-wide">O que vai apetecer hoje?</h2>
                 <Ornament className="mt-5" />
               </div>
@@ -505,7 +518,7 @@ export default function CustomerPortal({
                     <button
                       key={cat.id}
                       onClick={() => { setActiveTab('menu'); setSelectedCategory(cat.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                      className="group relative overflow-hidden h-40 rounded-3xl border border-white/10 hover:border-gold/60 bg-[#141414] text-left transition-all shadow-[0_12px_40px_-18px_rgba(0,0,0,0.9)]"
+                      className="group relative overflow-hidden h-40 rounded-3xl card-premium hover:border-brand/50 text-left transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-28px_rgba(43,114,181,0.5)]"
                     >
                       {cover ? (
                         <img
@@ -516,14 +529,14 @@ export default function CustomerPortal({
                           style={{ WebkitMaskImage: 'radial-gradient(circle at center, #000 52%, transparent 70%)', maskImage: 'radial-gradient(circle at center, #000 52%, transparent 70%)' }}
                         />
                       ) : (
-                        <div className="absolute right-6 top-1/2 -translate-y-1/2 w-24 h-24 rounded-full border border-gold/30 flex items-center justify-center text-gold/70">
+                        <div className="absolute right-6 top-1/2 -translate-y-1/2 w-24 h-24 rounded-full border border-brand/30 flex items-center justify-center text-brand-deep/70">
                           {cat.id === 'bebidas' ? <Wine className="w-10 h-10" strokeWidth={1.2} /> : <UtensilsCrossed className="w-10 h-10" strokeWidth={1.2} />}
                         </div>
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-r from-[#141414] via-[#141414]/75 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-transparent" />
                       <div className="relative h-full p-6 flex flex-col justify-end">
-                        <span className="block text-2xl font-serif text-white group-hover:text-gold transition-colors leading-tight max-w-[60%]">{cat.label}</span>
-                        <span className="text-[10px] uppercase tracking-widest text-white/50 flex items-center gap-1 mt-2">
+                        <span className="block text-2xl font-serif text-ink group-hover:text-brand-deep transition-colors leading-tight max-w-[60%] font-medium">{cat.label}</span>
+                        <span className="text-[10px] uppercase tracking-widest text-ink/60 flex items-center gap-1 mt-2">
                           {count} opções <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
                         </span>
                       </div>
@@ -534,51 +547,52 @@ export default function CustomerPortal({
             </section>
 
             {/* Mensagem de boas-vindas */}
-            <section className="py-20 px-6 border-y border-white/5 bg-gradient-to-b from-black to-[#0A0A0A]">
-              <div className="max-w-3xl mx-auto text-center space-y-6">
-                <h3 className="text-4xl md:text-5xl text-gold" style={{ fontFamily: "'Dancing Script', cursive" }}>Seja bem-vindo à nossa casa!</h3>
+            <section className="relative py-24 px-6 overflow-hidden bg-gradient-to-b from-brand-mist via-brand-soft/60 to-white border-y border-line">
+              <div aria-hidden="true" className="absolute inset-0 bg-pattern-soft opacity-40" />
+              <div className="relative max-w-3xl mx-auto text-center space-y-6">
+                <h3 className="text-4xl md:text-5xl text-gradient-brand" style={{ fontFamily: "'Dancing Script', cursive" }}>Seja bem-vindo à nossa casa!</h3>
                 {welcomeParagraphs.map((p, i) => (
-                  <p key={i} className="text-lg md:text-xl text-white/80 font-serif font-light leading-relaxed">{p}</p>
+                  <p key={i} className="text-lg md:text-xl text-ink/80 font-serif font-light leading-relaxed">{p}</p>
                 ))}
-                <p className="text-3xl text-white pt-2" style={{ fontFamily: "'Dancing Script', cursive" }}>Bom apetite!</p>
+                <p className="text-3xl text-ink pt-2" style={{ fontFamily: "'Dancing Script', cursive" }}>Bom apetite!</p>
               </div>
             </section>
 
             {/* Contactos */}
-            <section className="py-20 px-6 max-w-5xl mx-auto">
+            <section className="pt-20 pb-8 px-6 max-w-5xl mx-auto">
               <div className="text-center mb-10">
-                <span className="text-gold text-xs uppercase tracking-[0.3em] font-semibold block mb-2">{restaurant.socialName}</span>
+                <span className="text-brand-deep text-xs uppercase tracking-[0.3em] font-semibold block mb-2">{restaurant.socialName}</span>
                 <h2 className="text-3xl md:text-4xl font-serif tracking-wide">Faça o seu pedido e desfrute!</h2>
               </div>
-              <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-white/10 space-y-3">
-                  <Phone className="w-6 h-6 text-gold" />
-                  <h4 className="text-lg font-serif text-white">Ligue-nos</h4>
-                  <p className="text-white/70 text-sm font-light leading-relaxed">
+              <div className="flex flex-wrap justify-center gap-6 [&>div]:w-full [&>div]:md:w-[calc(33.333%-1rem)]">
+                <div className="group card-premium p-8 rounded-3xl space-y-3 transition-all duration-500 hover:-translate-y-1 hover:border-brand/40">
+                  <span className="inline-flex w-12 h-12 rounded-2xl items-center justify-center bg-gradient-to-br from-brand-soft to-white border border-brand/20 text-brand-deep shadow-[0_10px_24px_-14px_rgba(43,114,181,0.6)] group-hover:from-brand group-hover:to-brand-deep group-hover:text-white transition-all duration-500"><Phone className="w-5 h-5" /></span>
+                  <h4 className="text-lg font-serif text-ink">Ligue-nos</h4>
+                  <p className="text-ink/70 text-sm font-light leading-relaxed">
                     {restaurant.phones.map(ph => (
-                      <a key={ph} href={`tel:${ph.replace(/\s/g, '')}`} className="block hover:text-gold transition-colors">{ph}</a>
+                      <a key={ph} href={`tel:${ph.replace(/\s/g, '')}`} className="block hover:text-brand-deep transition-colors">{ph}</a>
                     ))}
                   </p>
                 </div>
-                <div className="bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-white/10 space-y-3">
-                  <MessageCircle className="w-6 h-6 text-gold" />
-                  <h4 className="text-lg font-serif text-white">WhatsApp</h4>
-                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="text-gold text-sm hover:underline block">
+                <div className="group card-premium p-8 rounded-3xl space-y-3 transition-all duration-500 hover:-translate-y-1 hover:border-brand/40">
+                  <span className="inline-flex w-12 h-12 rounded-2xl items-center justify-center bg-gradient-to-br from-brand-soft to-white border border-brand/20 text-brand-deep shadow-[0_10px_24px_-14px_rgba(43,114,181,0.6)] group-hover:from-brand group-hover:to-brand-deep group-hover:text-white transition-all duration-500"><MessageCircle className="w-5 h-5" /></span>
+                  <h4 className="text-lg font-serif text-ink">WhatsApp</h4>
+                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="text-brand-deep text-sm hover:underline block">
                     Enviar mensagem
                   </a>
                 </div>
                 {restaurant.address && (
-                  <div className="bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-white/10 space-y-3">
-                    <MapPin className="w-6 h-6 text-gold" />
-                    <h4 className="text-lg font-serif text-white">Localização</h4>
-                    <p className="text-white/70 text-sm font-light">{restaurant.address}</p>
+                  <div className="group card-premium p-8 rounded-3xl space-y-3 transition-all duration-500 hover:-translate-y-1 hover:border-brand/40">
+                    <span className="inline-flex w-12 h-12 rounded-2xl items-center justify-center bg-gradient-to-br from-brand-soft to-white border border-brand/20 text-brand-deep shadow-[0_10px_24px_-14px_rgba(43,114,181,0.6)] group-hover:from-brand group-hover:to-brand-deep group-hover:text-white transition-all duration-500"><MapPin className="w-5 h-5" /></span>
+                    <h4 className="text-lg font-serif text-ink">Localização</h4>
+                    <p className="text-ink/70 text-sm font-light">{restaurant.address}</p>
                   </div>
                 )}
                 {restaurant.hours && (
-                  <div className="bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-white/10 space-y-3">
-                    <Clock className="w-6 h-6 text-gold" />
-                    <h4 className="text-lg font-serif text-white">Horário</h4>
-                    <p className="text-white/70 text-sm font-light">{restaurant.hours}</p>
+                  <div className="group card-premium p-8 rounded-3xl space-y-3 transition-all duration-500 hover:-translate-y-1 hover:border-brand/40">
+                    <span className="inline-flex w-12 h-12 rounded-2xl items-center justify-center bg-gradient-to-br from-brand-soft to-white border border-brand/20 text-brand-deep shadow-[0_10px_24px_-14px_rgba(43,114,181,0.6)] group-hover:from-brand group-hover:to-brand-deep group-hover:text-white transition-all duration-500"><Clock className="w-5 h-5" /></span>
+                    <h4 className="text-lg font-serif text-ink">Horário</h4>
+                    <p className="text-ink/70 text-sm font-light">{restaurant.hours}</p>
                   </div>
                 )}
               </div>
@@ -591,16 +605,16 @@ export default function CustomerPortal({
           <div id="tab-menu" className="px-6 md:px-12 max-w-7xl mx-auto pt-12 relative z-10">
             
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-gold text-xs uppercase tracking-[0.3em] font-semibold block mb-3">Restaurante Opala</span>
-              <h2 className="text-6xl md:text-7xl text-white mb-4 leading-none" style={{ fontFamily: "'Dancing Script', cursive" }}>Cardápio</h2>
+              <span className="text-brand-deep text-xs uppercase tracking-[0.3em] font-semibold block mb-3">Restaurante Opala</span>
+              <h2 className="text-6xl md:text-7xl text-ink mb-4 leading-none" style={{ fontFamily: "'Dancing Script', cursive" }}>Cardápio</h2>
               <Ornament className="mb-5" />
-              <p className="text-white/50 font-light text-sm leading-relaxed">
+              <p className="text-ink/60 font-light text-sm leading-relaxed">
                 Toque nos pratos para ver os detalhes e fazer o seu pedido.
               </p>
             </div>
 
             {/* Categories scrollbar */}
-            <div className="flex gap-2 overflow-x-auto pb-4 mb-10 scrollbar-thin scrollbar-thumb-zinc-800 border-b border-white/5">
+            <div className="flex gap-2 overflow-x-auto pb-4 mb-10 scrollbar-thin scrollbar-thumb-zinc-800 border-b border-line">
               {[
                 { id: 'todos', label: 'Todos' },
                 { id: 'pequeno-almoco', label: 'Pequeno-Almoço' },
@@ -619,8 +633,8 @@ export default function CustomerPortal({
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`px-6 py-2.5 rounded-full text-[10px] font-bold tracking-widest uppercase whitespace-nowrap border transition-all ${
                     selectedCategory === cat.id 
-                      ? 'bg-gold text-black border-gold' 
-                      : 'bg-white/5 backdrop-blur-md hover:bg-white/10 text-white/70 border-white/5'
+                      ? 'btn-primary text-white border-transparent' 
+                      : 'bg-white hover:bg-brand-soft hover:border-brand/30 text-ink/65 border-line'
                   }`}
                 >
                   {cat.label}
@@ -645,8 +659,8 @@ export default function CustomerPortal({
                   onClick={() => setSelectedTag(tag.id)}
                   className={`px-4 py-1.5 rounded-full text-[10px] uppercase font-semibold tracking-wider transition-all ${
                     selectedTag === tag.id
-                      ? 'bg-gold/10 text-gold border border-gold/30'
-                      : 'bg-transparent text-white/40 border border-white/5 hover:text-white/70 hover:border-white/10'
+                      ? 'bg-brand/10 text-brand-deep border border-brand/30'
+                      : 'bg-transparent text-ink/50 border border-line hover:text-ink/70 hover:border-line'
                   }`}
                 >
                   {tag.label}
@@ -668,7 +682,7 @@ export default function CustomerPortal({
                   return (
                     <section key={cat.id} id={`secao-${cat.id}`}>
                       <div className="text-center mb-10">
-                        <h3 className="text-4xl md:text-5xl text-gold" style={{ fontFamily: "'Dancing Script', cursive" }}>{cat.label}</h3>
+                        <h3 className="text-4xl md:text-5xl text-gradient-brand pb-1" style={{ fontFamily: "'Dancing Script', cursive" }}>{cat.label}</h3>
                         <Ornament className="mt-3" />
                       </div>
                       {cat.id === 'bebidas' ? (
@@ -696,27 +710,27 @@ export default function CustomerPortal({
         {activeTab === 'booking' && (
           <div id="tab-booking" className="px-6 md:px-12 max-w-4xl mx-auto pt-12 relative z-10">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-gold text-xs uppercase tracking-[0.3em] font-semibold block mb-3">Reservas Privadas</span>
+              <span className="text-brand-deep text-xs uppercase tracking-[0.3em] font-semibold block mb-3">Reservas Privadas</span>
               <h2 className="text-4xl md:text-5xl font-serif tracking-wide mb-4">Garanta Sua Mesa Exclusiva</h2>
-              <p className="text-white/50 font-light text-sm leading-relaxed">
+              <p className="text-ink/60 font-light text-sm leading-relaxed">
                 Planeje uma noite extraordinária de sabores no Restaurante Opala. A confirmação é instantânea e 100% automatizada.
               </p>
             </div>
 
             {/* Conta: dados já preenchidos, ou convite para criar conta */}
             {account ? (
-              <div className="mb-6 flex items-center gap-2 text-xs text-gold/90 bg-gold/5 border border-gold/20 rounded-2xl px-4 py-3">
+              <div className="mb-6 flex items-center gap-2 text-xs text-brand-deep/90 bg-brand/5 border border-brand/20 rounded-2xl px-4 py-3">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>
                   A reservar com a conta de <strong className="font-semibold">{account.name}</strong> — dados preenchidos automaticamente.
                 </span>
               </div>
             ) : (
-              <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-xs text-white/60 bg-white/5 border border-white/10 rounded-2xl px-4 py-3">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-xs text-ink/65 bg-brand-mist border border-line rounded-2xl px-4 py-3">
                 <span>Crie conta e não volte a escrever os seus dados.</span>
                 <button
                   onClick={() => onOpenAccount('register')}
-                  className="text-gold hover:underline font-semibold uppercase tracking-wider text-[10px]"
+                  className="text-brand-deep hover:underline font-semibold uppercase tracking-wider text-[10px]"
                 >
                   Criar conta
                 </button>
@@ -727,22 +741,22 @@ export default function CustomerPortal({
               <motion.div 
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="bg-white/5 backdrop-blur-md border border-gold/30 p-12 rounded-3xl text-center space-y-6"
+                className="card-premium border-brand/30 p-12 rounded-[2rem] text-center space-y-6"
               >
-                <div className="w-16 h-16 bg-gold/10 text-gold rounded-full flex items-center justify-center mx-auto border border-gold/30">
+                <div className="w-16 h-16 bg-brand/10 text-brand-deep rounded-full flex items-center justify-center mx-auto border border-brand/30">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl font-serif text-white">Sua Reserva foi Confirmada!</h3>
-                <p className="text-white/60 max-w-md mx-auto leading-relaxed text-sm font-light">
+                <h3 className="text-2xl font-serif text-ink">Sua Reserva foi Confirmada!</h3>
+                <p className="text-ink/65 max-w-md mx-auto leading-relaxed text-sm font-light">
                   Enviamos os detalhes e o código de confirmação para o seu e-mail e telefone cadastrados. Estaremos esperando você com uma atmosfera única.
                 </p>
-                <p className="text-xs text-gold uppercase tracking-widest font-extrabold">Até breve no Restaurante Opala</p>
+                <p className="text-xs text-brand-deep uppercase tracking-widest font-extrabold">Até breve no Restaurante Opala</p>
               </motion.div>
             ) : (
-              <form onSubmit={handleBookingSubmit} className="bg-white/5 backdrop-blur-md border border-white/5 rounded-3xl p-8 md:p-12 space-y-8">
+              <form onSubmit={handleBookingSubmit} className="card-premium rounded-[2rem] p-8 md:p-12 space-y-8">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-xs uppercase tracking-[0.2em] text-white/50 font-semibold">Nome Completo</label>
+                    <label className="text-xs uppercase tracking-[0.2em] text-ink/60 font-semibold">Nome Completo</label>
                     <input 
                       id="booking-name"
                       type="text" 
@@ -750,11 +764,11 @@ export default function CustomerPortal({
                       placeholder="Ex: Alexandre Silva"
                       value={bookingForm.name}
                       onChange={(e) => setBookingForm({ ...bookingForm, name: e.target.value })}
-                      className="w-full bg-black/40 border border-white/10 rounded-xl py-3.5 px-4 text-sm text-white focus:outline-none focus:border-gold transition-colors"
+                      className="w-full bg-white border border-line rounded-xl py-3.5 px-4 text-sm text-ink focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs uppercase tracking-[0.2em] text-white/50 font-semibold">Telefone / WhatsApp</label>
+                    <label className="text-xs uppercase tracking-[0.2em] text-ink/60 font-semibold">Telefone / WhatsApp</label>
                     <input 
                       id="booking-phone"
                       type="tel" 
@@ -762,49 +776,49 @@ export default function CustomerPortal({
                       placeholder="Ex: +244 923 456 789"
                       value={bookingForm.phone}
                       onChange={(e) => setBookingForm({ ...bookingForm, phone: e.target.value })}
-                      className="w-full bg-black/40 border border-white/10 rounded-xl py-3.5 px-4 text-sm text-white focus:outline-none focus:border-gold transition-colors"
+                      className="w-full bg-white border border-line rounded-xl py-3.5 px-4 text-sm text-ink focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all"
                     />
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-3 gap-6">
                   <div className="space-y-2">
-                    <label className="text-xs uppercase tracking-[0.2em] text-white/50 font-semibold">Data do Jantar</label>
+                    <label className="text-xs uppercase tracking-[0.2em] text-ink/60 font-semibold">Data do Jantar</label>
                     <input 
                       id="booking-date"
                       type="date" 
                       required
                       value={bookingForm.date}
                       onChange={(e) => setBookingForm({ ...bookingForm, date: e.target.value })}
-                      className="w-full bg-black/40 border border-white/10 rounded-xl py-3.5 px-4 text-sm text-white focus:outline-none focus:border-gold transition-colors"
+                      className="w-full bg-white border border-line rounded-xl py-3.5 px-4 text-sm text-ink focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs uppercase tracking-[0.2em] text-white/50 font-semibold">Horário</label>
+                    <label className="text-xs uppercase tracking-[0.2em] text-ink/60 font-semibold">Horário</label>
                     <input 
                       id="booking-time"
                       type="time" 
                       required
                       value={bookingForm.time}
                       onChange={(e) => setBookingForm({ ...bookingForm, time: e.target.value })}
-                      className="w-full bg-black/40 border border-white/10 rounded-xl py-3.5 px-4 text-sm text-white focus:outline-none focus:border-gold transition-colors"
+                      className="w-full bg-white border border-line rounded-xl py-3.5 px-4 text-sm text-ink focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs uppercase tracking-[0.2em] text-white/50 font-semibold">Pessoas</label>
-                    <div className="flex items-center gap-3 bg-black/40 border border-white/10 rounded-xl py-2.5 px-3">
+                    <label className="text-xs uppercase tracking-[0.2em] text-ink/60 font-semibold">Pessoas</label>
+                    <div className="flex items-center gap-3 bg-white border border-line rounded-xl py-2.5 px-3">
                       <button 
                         type="button"
                         onClick={() => setBookingForm({ ...bookingForm, people: Math.max(1, bookingForm.people - 1) })}
-                        className="p-1 text-white/40 hover:text-white"
+                        className="p-1 text-ink/50 hover:text-ink"
                       >
                         <Minus className="w-4 h-4" />
                       </button>
-                      <span className="flex-1 text-center font-semibold text-white">{bookingForm.people}</span>
+                      <span className="flex-1 text-center font-semibold text-ink">{bookingForm.people}</span>
                       <button 
                         type="button"
                         onClick={() => setBookingForm({ ...bookingForm, people: Math.min(20, bookingForm.people + 1) })}
-                        className="p-1 text-white/40 hover:text-white"
+                        className="p-1 text-ink/50 hover:text-ink"
                       >
                         <Plus className="w-4 h-4" />
                       </button>
@@ -813,33 +827,33 @@ export default function CustomerPortal({
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs uppercase tracking-[0.2em] text-white/50 font-semibold">E-mail para Confirmação</label>
+                  <label className="text-xs uppercase tracking-[0.2em] text-ink/60 font-semibold">E-mail para Confirmação</label>
                   <input 
                     id="booking-email"
                     type="email" 
                     placeholder="seuemail@exemplo.com"
                     value={bookingForm.email}
                     onChange={(e) => setBookingForm({ ...bookingForm, email: e.target.value })}
-                    className="w-full bg-black/40 border border-white/10 rounded-xl py-3.5 px-4 text-sm text-white focus:outline-none focus:border-gold transition-colors"
+                    className="w-full bg-white border border-line rounded-xl py-3.5 px-4 text-sm text-ink focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs uppercase tracking-[0.2em] text-white/50 font-semibold">Observações Especiais (Ex: Restrições alimentares, alergias, datas comemorativas)</label>
+                  <label className="text-xs uppercase tracking-[0.2em] text-ink/60 font-semibold">Observações Especiais (Ex: Restrições alimentares, alergias, datas comemorativas)</label>
                   <textarea 
                     id="booking-notes"
                     rows={3}
                     placeholder="Insira detalhes que tornarão sua visita ainda melhor..."
                     value={bookingForm.notes}
                     onChange={(e) => setBookingForm({ ...bookingForm, notes: e.target.value })}
-                    className="w-full bg-black/40 border border-white/10 rounded-xl py-3.5 px-4 text-sm text-white focus:outline-none focus:border-gold transition-colors resize-none"
+                    className="w-full bg-white border border-line rounded-xl py-3.5 px-4 text-sm text-ink focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all resize-none"
                   />
                 </div>
 
                 <button 
                   id="booking-submit"
                   type="submit"
-                  className="w-full bg-gold hover:bg-gold-hover text-black font-extrabold py-4 rounded-full transition-all tracking-widest text-[11px] uppercase shadow-lg shadow-gold/10"
+                  className="w-full btn-primary text-white font-extrabold py-4 rounded-full transition-all tracking-widest text-[11px] uppercase "
                 >
                   Solicitar Confirmação Automática
                 </button>
@@ -852,9 +866,9 @@ export default function CustomerPortal({
         {activeTab === 'gallery' && (
           <div id="tab-gallery" className="px-6 md:px-12 max-w-7xl mx-auto pt-12 relative z-10">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-gold text-xs uppercase tracking-[0.3em] font-semibold block mb-3">Galeria Opala</span>
+              <span className="text-brand-deep text-xs uppercase tracking-[0.3em] font-semibold block mb-3">Galeria Opala</span>
               <h2 className="text-4xl md:text-5xl font-serif tracking-wide mb-4">Nossa Atmosfera Luxuosa</h2>
-              <p className="text-white/50 font-light text-sm leading-relaxed">
+              <p className="text-ink/60 font-light text-sm leading-relaxed">
                 Uma fusão sutil de arquitetura moderna, iluminação cênica de baixa intensidade e arte contemporânea em cada detalhe.
               </p>
             </div>
@@ -868,7 +882,7 @@ export default function CustomerPortal({
                 { img: "https://images.unsplash.com/photo-1532636875304-0c8fe119ff91?w=600", tag: "Ingredientes Raros" },
                 { img: "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=600", tag: "Cozinha do Chef" }
               ].map((item, index) => (
-                <div key={index} className="h-80 rounded-2xl overflow-hidden border border-white/5 relative group cursor-pointer">
+                <div key={index} className="h-80 rounded-2xl overflow-hidden border border-line relative group cursor-pointer">
                   <img 
                     src={item.img} 
                     alt={item.tag} 
@@ -876,7 +890,7 @@ export default function CustomerPortal({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-60 group-hover:opacity-85 transition-opacity" />
                   <div className="absolute bottom-4 left-4">
-                    <span className="bg-gold/15 border border-gold/30 text-gold text-[10px] px-3.5 py-1.5 rounded-full tracking-widest uppercase font-bold">
+                    <span className="bg-brand/15 border border-brand/30 text-brand-deep text-[10px] px-3.5 py-1.5 rounded-full tracking-widest uppercase font-bold">
                       {item.tag}
                     </span>
                   </div>
@@ -889,20 +903,21 @@ export default function CustomerPortal({
         {/* TAB: ABOUT */}
         {activeTab === 'about' && (
           <div id="tab-about" className="relative z-10">
-            <div className="absolute inset-0 -z-10 opacity-50" style={{ backgroundImage: "url('/img/fundo-icones.jpg')", backgroundSize: '420px' }} />
+            <div className="absolute inset-0 -z-10 bg-pattern-soft opacity-60" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-b from-brand-soft/60 via-white/60 to-white" />
             <div className="px-6 md:px-12 max-w-3xl mx-auto pt-16 pb-8 text-center space-y-6">
               <img src="/img/logo.png" alt="Opala, Lda" className="h-20 mx-auto" />
-              <h2 className="text-4xl md:text-5xl text-gold" style={{ fontFamily: "'Dancing Script', cursive" }}>Seja bem-vindo à nossa casa!</h2>
+              <h2 className="text-4xl md:text-5xl text-gradient-brand pb-1" style={{ fontFamily: "'Dancing Script', cursive" }}>Seja bem-vindo à nossa casa!</h2>
               {welcomeParagraphs.map((p, i) => (
-                <p key={i} className="text-lg text-white/80 font-serif font-light leading-relaxed">{p}</p>
+                <p key={i} className="text-lg text-ink/80 font-serif font-light leading-relaxed">{p}</p>
               ))}
-              <p className="text-3xl text-white" style={{ fontFamily: "'Dancing Script', cursive" }}>Bom apetite!</p>
+              <p className="text-3xl text-ink" style={{ fontFamily: "'Dancing Script', cursive" }}>Bom apetite!</p>
             </div>
-            <div className="px-6 md:px-12 max-w-3xl mx-auto py-16 text-center space-y-6 border-t border-white/10">
+            <div className="px-6 md:px-12 max-w-3xl mx-auto py-16 text-center space-y-6 border-t border-line">
               {farewellParagraphs.map((p, i) => (
-                <p key={i} className="text-lg text-white/80 font-serif font-light leading-relaxed">{p}</p>
+                <p key={i} className="text-lg text-ink/80 font-serif font-light leading-relaxed">{p}</p>
               ))}
-              <p className="text-3xl text-gold" style={{ fontFamily: "'Dancing Script', cursive" }}>Até breve!</p>
+              <p className="text-3xl text-gradient-brand pb-1" style={{ fontFamily: "'Dancing Script', cursive" }}>Até breve!</p>
             </div>
           </div>
         )}
@@ -910,42 +925,89 @@ export default function CustomerPortal({
       </main>
 
       {/* FOOTER */}
-      <footer className="bg-black/80 border-t border-white/5 py-14 px-6 md:px-12 text-white/40 relative z-10">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-10 mb-10">
-          <div className="space-y-4">
-            <img src="/img/logo.png" alt="Opala, Lda" className="h-20" />
-            <p className="text-xs text-white/50 leading-relaxed font-light">
-              Faça o seu pedido e desfrute!
-            </p>
-            <div className="flex items-center gap-4 pt-1 text-white/60">
-              {restaurant.instagramUrl && <a href={restaurant.instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors"><Instagram className="w-4 h-4" /></a>}
-              {restaurant.facebookUrl && <a href={restaurant.facebookUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors"><Facebook className="w-4 h-4" /></a>}
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors"><MessageCircle className="w-4 h-4" /></a>
-              <span className="text-xs uppercase tracking-widest">{restaurant.socialName}</span>
+      <footer className="relative z-10 bg-gradient-to-b from-white via-brand-mist to-brand-soft/70 border-t border-line text-ink/60 overflow-hidden">
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/60 to-transparent" />
+        <div aria-hidden="true" className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[900px] h-[360px] bg-brand-light/30 rounded-full blur-[120px]" />
+
+        {/* Faixa de destaque */}
+        <div className="relative px-6 md:px-12 pt-16">
+          <div className="max-w-6xl mx-auto rounded-[2rem] p-8 md:p-12 bg-gradient-to-br from-brand via-brand-hover to-brand-deep text-white shadow-[0_40px_80px_-40px_rgba(43,114,181,0.8)] overflow-hidden relative">
+            <div aria-hidden="true" className="absolute inset-0 bg-pattern-soft opacity-[0.08] mix-blend-luminosity" />
+            <div aria-hidden="true" className="absolute -top-24 -right-24 w-72 h-72 rounded-full border border-white/20" />
+            <div aria-hidden="true" className="absolute -top-10 -right-10 w-44 h-44 rounded-full border border-white/25" />
+            <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-8">
+              <div className="space-y-2 text-center md:text-left">
+                <span className="text-[10px] uppercase tracking-[0.35em] font-semibold text-white/80">{restaurant.socialName}</span>
+                <p className="text-4xl md:text-5xl leading-tight" style={{ fontFamily: "'Dancing Script', cursive" }}>Uma mesa à sua espera.</p>
+                <p className="text-sm font-light text-white/85 max-w-md">Reserve com antecedência ou faça já o seu pedido. Estamos prontos para o receber.</p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center shrink-0">
+                <button
+                  onClick={() => { setActiveTab('booking'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  className="bg-white text-brand-deep hover:text-ink font-bold py-4 px-7 rounded-full tracking-widest text-[11px] uppercase flex items-center justify-center gap-2 shadow-[0_14px_30px_-14px_rgba(15,30,48,0.55)] transition-all hover:-translate-y-0.5"
+                >
+                  <Calendar className="w-4 h-4" /> Reservar mesa
+                </button>
+                <a
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border border-white/50 hover:border-white hover:bg-white/10 text-white font-bold py-4 px-7 rounded-full tracking-widest text-[11px] uppercase flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5"
+                >
+                  <MessageCircle className="w-4 h-4" /> WhatsApp
+                </a>
+              </div>
             </div>
-          </div>
-
-          <div className="space-y-3">
-            <h5 className="text-white text-xs font-semibold uppercase tracking-widest">Acesso Rápido</h5>
-            <ul className="space-y-2 text-sm font-light">
-              <li><button onClick={() => setActiveTab('home')} className="hover:text-white transition-colors">Início</button></li>
-              <li><button onClick={() => setActiveTab('menu')} className="hover:text-white transition-colors">Cardápio Digital</button></li>
-              <li><button onClick={() => setActiveTab('booking')} className="hover:text-white transition-colors">Reservas</button></li>
-              <li><button onClick={() => setActiveTab('about')} className="hover:text-white transition-colors">A Nossa Casa</button></li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <h5 className="text-white text-xs font-semibold uppercase tracking-widest">Contacto</h5>
-            {restaurant.phones.map(ph => (
-              <a key={ph} href={`tel:${ph.replace(/\s/g, '')}`} className="block text-sm font-light text-white/60 hover:text-white transition-colors">{ph}</a>
-            ))}
-            {restaurant.address && <p className="text-sm font-light text-white/60">{restaurant.address}</p>}
           </div>
         </div>
 
-        <div className="max-w-6xl mx-auto border-t border-white/5 pt-8 text-center text-xs font-light">
-          &copy; {new Date().getFullYear()} {restaurant.legalName}. Todos os direitos reservados.
+        <div className="relative max-w-6xl mx-auto px-6 md:px-12 pt-14 pb-10 grid md:grid-cols-12 gap-10">
+          <div className="md:col-span-5 space-y-5">
+            <img src="/img/logo.png" alt="Opala, Lda" className="h-20 drop-shadow-[0_14px_22px_rgba(43,114,181,0.35)]" />
+            <p className="text-sm text-ink/60 leading-relaxed font-light max-w-xs">
+              Faça o seu pedido e desfrute!
+            </p>
+            <div className="flex items-center gap-2.5 pt-1">
+              {restaurant.instagramUrl && <a href={restaurant.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-full bg-white border border-line text-ink/60 hover:text-white hover:bg-brand hover:border-brand flex items-center justify-center transition-all shadow-[0_8px_20px_-14px_rgba(43,114,181,0.6)]"><Instagram className="w-4 h-4" /></a>}
+              {restaurant.facebookUrl && <a href={restaurant.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-10 h-10 rounded-full bg-white border border-line text-ink/60 hover:text-white hover:bg-brand hover:border-brand flex items-center justify-center transition-all shadow-[0_8px_20px_-14px_rgba(43,114,181,0.6)]"><Facebook className="w-4 h-4" /></a>}
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="w-10 h-10 rounded-full bg-white border border-line text-ink/60 hover:text-white hover:bg-brand hover:border-brand flex items-center justify-center transition-all shadow-[0_8px_20px_-14px_rgba(43,114,181,0.6)]"><MessageCircle className="w-4 h-4" /></a>
+              <span className="text-[10px] uppercase tracking-[0.25em] text-ink/50 font-semibold pl-2">{restaurant.socialName}</span>
+            </div>
+          </div>
+
+          <div className="md:col-span-3 space-y-4">
+            <h5 className="text-ink text-[11px] font-semibold uppercase tracking-[0.25em] flex items-center gap-2"><span className="w-5 h-px bg-brand" />Acesso Rápido</h5>
+            <ul className="space-y-2.5 text-sm font-light">
+              {([
+                { id: 'home', label: 'Início' },
+                { id: 'menu', label: 'Cardápio Digital' },
+                { id: 'booking', label: 'Reservas' },
+                { id: 'about', label: 'A Nossa Casa' }
+              ] as const).map(l => (
+                <li key={l.id}>
+                  <button onClick={() => { setActiveTab(l.id); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="group inline-flex items-center gap-2 hover:text-brand-deep transition-colors">
+                    <ChevronRight className="w-3 h-3 text-brand -ml-1 transition-transform group-hover:translate-x-0.5" />{l.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-4 space-y-4">
+            <h5 className="text-ink text-[11px] font-semibold uppercase tracking-[0.25em] flex items-center gap-2"><span className="w-5 h-px bg-brand" />Contacto</h5>
+            {restaurant.phones.map(ph => (
+              <a key={ph} href={`tel:${ph.replace(/\s/g, '')}`} className="flex items-center gap-2.5 text-sm font-light text-ink/70 hover:text-brand-deep transition-colors"><Phone className="w-4 h-4 text-brand" />{ph}</a>
+            ))}
+            {restaurant.address && <p className="flex items-start gap-2.5 text-sm font-light text-ink/70"><MapPin className="w-4 h-4 text-brand mt-0.5 shrink-0" />{restaurant.address}</p>}
+            {restaurant.hours && <p className="flex items-start gap-2.5 text-sm font-light text-ink/70"><Clock className="w-4 h-4 text-brand mt-0.5 shrink-0" />{restaurant.hours}</p>}
+          </div>
+        </div>
+
+        <div className="relative max-w-6xl mx-auto px-6 md:px-12">
+          <div className="border-t border-brand/15 py-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-light text-ink/50">
+            <span>&copy; {new Date().getFullYear()} {restaurant.legalName}. Todos os direitos reservados.</span>
+            <span className="flex items-center gap-2 tracking-[0.2em] uppercase text-[10px]"><Sparkles className="w-3 h-3 text-brand" /> Restaurante Opala</span>
+          </div>
         </div>
       </footer>
 
@@ -956,7 +1018,7 @@ export default function CustomerPortal({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Falar no WhatsApp"
-        className="fixed bottom-5 right-5 z-30 bg-[#25D366] hover:bg-[#1ebe5b] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl shadow-black/50 transition-all hover:scale-105"
+        className="fixed bottom-5 right-5 z-30 bg-[#25D366] hover:bg-[#1ebe5b] text-ink w-14 h-14 rounded-full flex items-center justify-center shadow-xl shadow-ink/20 transition-all hover:scale-105"
       >
         <MessageCircle className="w-7 h-7" />
       </a>
@@ -965,13 +1027,13 @@ export default function CustomerPortal({
       <AnimatePresence>
         {selectedProduct && (
           <div id="product-modal" className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setSelectedProduct(null)} />
+            <div className="absolute inset-0 bg-ink/35 backdrop-blur-sm" onClick={() => setSelectedProduct(null)} />
             
             <motion.div 
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative bg-zinc-950 border border-white/10 rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto z-10 grid md:grid-cols-2 shadow-2xl"
+              className="relative bg-white border border-line rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto z-10 grid md:grid-cols-2 shadow-[0_40px_100px_-30px_rgba(15,30,48,0.45)]"
             >
               {/* Left Column: Media */}
               <div className="relative h-64 md:h-full min-h-[300px]">
@@ -979,7 +1041,7 @@ export default function CustomerPortal({
                 <button 
                   id="close-product-modal"
                   onClick={() => setSelectedProduct(null)}
-                  className="absolute top-4 left-4 bg-black/60 hover:bg-black p-2 rounded-full border border-white/10 text-white md:hidden"
+                  className="absolute top-4 left-4 bg-white/85 hover:bg-white p-2 rounded-full border border-line text-ink md:hidden"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -989,40 +1051,40 @@ export default function CustomerPortal({
               <div className="p-8 space-y-6 flex flex-col justify-between">
                 <div className="space-y-4">
                   <div className="flex justify-between items-start gap-4">
-                    <h2 className="text-2xl font-medium tracking-tight text-white">{selectedProduct.name}</h2>
-                    <span className="text-xl text-amber-500 font-semibold whitespace-nowrap">Kz {formatKz(selectedProduct.price)}</span>
+                    <h2 className="text-2xl font-medium tracking-tight text-ink">{selectedProduct.name}</h2>
+                    <span className="text-xl text-brand-deep font-semibold whitespace-nowrap">Kz {formatKz(selectedProduct.price)}</span>
                   </div>
 
-                  <p className="text-gray-400 text-sm leading-relaxed font-light">{selectedProduct.description}</p>
+                  <p className="text-ink/60 text-sm leading-relaxed font-light">{selectedProduct.description}</p>
 
                   {/* Ingredients */}
                   {selectedProduct.ingredients.length > 0 && (
                   <div className="space-y-1.5">
-                    <span className="text-xs uppercase tracking-widest text-gray-500 font-bold block">Ingredientes principais</span>
-                    <p className="text-xs text-gray-300 font-light">{selectedProduct.ingredients.join(" • ")}</p>
+                    <span className="text-xs uppercase tracking-widest text-ink/50 font-bold block">Ingredientes principais</span>
+                    <p className="text-xs text-ink/70 font-light">{selectedProduct.ingredients.join(" • ")}</p>
                   </div>
                   )}
 
                   {/* Nutrition */}
                   {selectedProduct.nutritionalValue && (
                   <div className="space-y-2">
-                    <span className="text-xs uppercase tracking-widest text-gray-500 font-bold block">Tabela Nutricional (Aprox)</span>
-                    <div className="grid grid-cols-4 gap-2 bg-zinc-900/40 border border-white/5 rounded-lg p-2.5 text-center text-[10px]">
+                    <span className="text-xs uppercase tracking-widest text-ink/50 font-bold block">Tabela Nutricional (Aprox)</span>
+                    <div className="grid grid-cols-4 gap-2 bg-brand-mist border border-line rounded-lg p-2.5 text-center text-[10px]">
                       <div>
-                        <span className="text-gray-500 block">Calorias</span>
-                        <span className="font-semibold text-white">{selectedProduct.nutritionalValue.calories} kcal</span>
+                        <span className="text-ink/50 block">Calorias</span>
+                        <span className="font-semibold text-ink">{selectedProduct.nutritionalValue.calories} kcal</span>
                       </div>
                       <div>
-                        <span className="text-gray-500 block">Proteínas</span>
-                        <span className="font-semibold text-white">{selectedProduct.nutritionalValue.protein}g</span>
+                        <span className="text-ink/50 block">Proteínas</span>
+                        <span className="font-semibold text-ink">{selectedProduct.nutritionalValue.protein}g</span>
                       </div>
                       <div>
-                        <span className="text-gray-500 block">Carboidratos</span>
-                        <span className="font-semibold text-white">{selectedProduct.nutritionalValue.carbs}g</span>
+                        <span className="text-ink/50 block">Carboidratos</span>
+                        <span className="font-semibold text-ink">{selectedProduct.nutritionalValue.carbs}g</span>
                       </div>
                       <div>
-                        <span className="text-gray-500 block">Gorduras</span>
-                        <span className="font-semibold text-white">{selectedProduct.nutritionalValue.fat}g</span>
+                        <span className="text-ink/50 block">Gorduras</span>
+                        <span className="font-semibold text-ink">{selectedProduct.nutritionalValue.fat}g</span>
                       </div>
                     </div>
                   </div>
@@ -1031,7 +1093,7 @@ export default function CustomerPortal({
                   {/* Extras Selection */}
                   {selectedProduct.extras.length > 0 && (
                     <div className="space-y-3 pt-2">
-                      <span className="text-xs uppercase tracking-widest text-white/50 font-bold block">Adicionar Extras</span>
+                      <span className="text-xs uppercase tracking-widest text-ink/60 font-bold block">Adicionar Extras</span>
                       <div className="space-y-2">
                         {selectedProduct.extras.map(ex => {
                           const isSelected = selectedExtras.some(e => e.name === ex.name);
@@ -1048,12 +1110,12 @@ export default function CustomerPortal({
                               }}
                               className={`w-full flex justify-between items-center text-xs p-3 rounded-lg border transition-all ${
                                 isSelected 
-                                  ? 'bg-gold/15 border-gold/40 text-white' 
-                                  : 'bg-black/40 border-white/5 text-gray-400 hover:border-white/15'
+                                  ? 'bg-brand/15 border-brand/40 text-ink' 
+                                  : 'bg-white border-line text-ink/60 hover:border-ink/15'
                               }`}
                             >
                               <span>{ex.name}</span>
-                              <span className="text-gold">+ Kz {formatKz(ex.price)}</span>
+                              <span className="text-brand-deep">+ Kz {formatKz(ex.price)}</span>
                             </button>
                           );
                         })}
@@ -1064,7 +1126,7 @@ export default function CustomerPortal({
                   {/* Sauce selection */}
                   {selectedProduct.sauces.length > 0 && (
                     <div className="space-y-2.5">
-                      <span className="text-xs uppercase tracking-widest text-white/50 font-bold block">Escolher Molho / Acompanhamento</span>
+                      <span className="text-xs uppercase tracking-widest text-ink/60 font-bold block">Escolher Molho / Acompanhamento</span>
                       <div className="grid grid-cols-2 gap-2">
                         {selectedProduct.sauces.map(sauce => (
                           <button 
@@ -1073,8 +1135,8 @@ export default function CustomerPortal({
                             onClick={() => setSelectedSauce(sauce)}
                             className={`text-[11px] p-2.5 rounded-lg border text-center transition-all ${
                               selectedSauce === sauce
-                                ? 'bg-gold/15 border-gold/40 text-gold font-medium'
-                                : 'bg-black/40 border-white/5 text-gray-400 hover:border-white/15'
+                                ? 'bg-brand/15 border-brand/40 text-brand-deep font-medium'
+                                : 'bg-white border-line text-ink/60 hover:border-ink/15'
                             }`}
                           >
                             {sauce}
@@ -1086,32 +1148,32 @@ export default function CustomerPortal({
 
                   {/* Notes */}
                   <div className="space-y-1.5">
-                    <span className="text-xs uppercase tracking-widest text-white/50 font-bold block">Observações do Prato</span>
+                    <span className="text-xs uppercase tracking-widest text-ink/60 font-bold block">Observações do Prato</span>
                     <input 
                       type="text" 
                       placeholder="Ex: sem cebola, ponto de carne mais passado..."
                       value={productNotes}
                       onChange={(e) => setProductNotes(e.target.value)}
-                      className="w-full bg-black/40 border border-white/10 rounded-lg py-2.5 px-3 text-xs text-white focus:outline-none focus:border-gold"
+                      className="w-full bg-white border border-line rounded-lg py-2.5 px-3 text-xs text-ink focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15"
                     />
                   </div>
                 </div>
 
                 {/* Footer Controls */}
-                <div className="space-y-4 pt-4 border-t border-white/5">
+                <div className="space-y-4 pt-4 border-t border-line">
                   <div className="flex justify-between items-center">
-                    <span className="text-xs text-white/50 uppercase tracking-widest font-bold">Quantidade</span>
-                    <div className="flex items-center gap-4 bg-black/40 border border-white/10 rounded-lg p-1.5">
+                    <span className="text-xs text-ink/60 uppercase tracking-widest font-bold">Quantidade</span>
+                    <div className="flex items-center gap-4 bg-white border border-line rounded-lg p-1.5">
                       <button 
                         onClick={() => setProductQty(Math.max(1, productQty - 1))}
-                        className="p-1 text-white/50 hover:text-white"
+                        className="p-1 text-ink/60 hover:text-ink"
                       >
                         <Minus className="w-4 h-4" />
                       </button>
-                      <span className="font-semibold text-white w-6 text-center">{productQty}</span>
+                      <span className="font-semibold text-ink w-6 text-center">{productQty}</span>
                       <button 
                         onClick={() => setProductQty(productQty + 1)}
-                        className="p-1 text-white/50 hover:text-white"
+                        className="p-1 text-ink/60 hover:text-ink"
                       >
                         <Plus className="w-4 h-4" />
                       </button>
@@ -1121,14 +1183,14 @@ export default function CustomerPortal({
                   <div className="flex gap-4">
                     <button 
                       onClick={() => setSelectedProduct(null)}
-                      className="flex-1 bg-transparent hover:bg-white/5 text-white/60 hover:text-white border border-white/10 py-3.5 rounded-lg text-xs tracking-widest uppercase transition-colors"
+                      className="flex-1 bg-transparent hover:bg-brand-mist text-ink/65 hover:text-ink border border-line py-3.5 rounded-lg text-xs tracking-widest uppercase transition-colors"
                     >
                       Voltar
                     </button>
                     <button 
                       id="add-to-cart-action"
                       onClick={handleAddToCart}
-                      className="flex-1 bg-gold hover:bg-gold-hover text-black font-bold py-3.5 rounded-lg text-xs tracking-widest uppercase transition-colors"
+                      className="flex-1 btn-primary text-white font-bold py-3.5 rounded-lg text-xs tracking-widest uppercase transition-colors"
                     >
                       Adicionar ao Pedido
                     </button>
@@ -1144,27 +1206,27 @@ export default function CustomerPortal({
       <AnimatePresence>
         {isCartOpen && (
           <div id="cart-drawer" className="fixed inset-0 z-50 flex justify-end">
-            <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setIsCartOpen(false)} />
+            <div className="absolute inset-0 bg-ink/35 backdrop-blur-sm" onClick={() => setIsCartOpen(false)} />
             
             <motion.div 
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "tween", duration: 0.3 }}
-              className="relative bg-zinc-950 border-l border-white/10 w-full max-w-md h-full flex flex-col justify-between shadow-2xl z-10"
+              className="relative bg-white border-l border-line w-full max-w-md h-full flex flex-col justify-between shadow-[0_40px_100px_-30px_rgba(15,30,48,0.45)] z-10"
             >
               {/* Header */}
-              <div className="p-6 border-b border-white/5 flex justify-between items-center">
+              <div className="p-6 border-b border-line flex justify-between items-center">
                 <div className="flex items-center gap-2">
-                  <ShoppingBag className="w-5 h-5 text-amber-500" />
+                  <ShoppingBag className="w-5 h-5 text-brand-deep" />
                   <h3 className="text-lg font-medium">Seu Pedido</h3>
-                  <span className="text-xs bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full font-bold">
+                  <span className="text-xs bg-brand/10 text-brand-deep px-2 py-0.5 rounded-full font-bold">
                     {cart.length}
                   </span>
                 </div>
                 <button 
                   onClick={() => setIsCartOpen(false)}
-                  className="text-gray-400 hover:text-white"
+                  className="text-ink/60 hover:text-ink"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1174,14 +1236,14 @@ export default function CustomerPortal({
               <div className="flex-1 overflow-y-auto p-6 space-y-6">
                 {cart.length === 0 ? (
                   <div className="h-full flex flex-col items-center justify-center text-center space-y-4">
-                    <ShoppingBag className="w-12 h-12 text-zinc-800" />
-                    <h4 className="text-base font-medium text-gray-400">Seu carrinho está vazio</h4>
-                    <p className="text-xs text-gray-500 max-w-xs leading-relaxed">
+                    <ShoppingBag className="w-12 h-12 text-brand/30" />
+                    <h4 className="text-base font-medium text-ink/60">Seu carrinho está vazio</h4>
+                    <p className="text-xs text-ink/50 max-w-xs leading-relaxed">
                       Visite nosso menu e monte seu pedido completo com o melhor da alta gastronomia.
                     </p>
                     <button 
                       onClick={() => { setIsCartOpen(false); setActiveTab('menu'); }}
-                      className="bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs px-4 py-2 rounded-lg hover:bg-amber-500/20"
+                      className="bg-brand/10 border border-brand/20 text-brand-deep text-xs px-4 py-2 rounded-lg hover:bg-brand/20"
                     >
                       Ver Cardápio
                     </button>
@@ -1191,15 +1253,15 @@ export default function CustomerPortal({
                     const extrasSum = item.selectedExtras.reduce((s, ex) => s + ex.price, 0);
                     const itemTotal = (item.menuItem.price + extrasSum) * item.quantity;
                     return (
-                      <div key={index} className="flex gap-4 border-b border-white/5 pb-4">
+                      <div key={index} className="flex gap-4 border-b border-line pb-4">
                         <DishPhoto item={item.menuItem} className="w-16 h-16 rounded-lg shrink-0" iconSize="w-6 h-6" />
                         <div className="flex-1 space-y-1">
                           <div className="flex justify-between items-start">
                             <h4 className="text-sm font-medium">{item.menuItem.name}</h4>
-                            <span className="text-sm text-amber-500 font-semibold">Kz {formatKz(itemTotal)}</span>
+                            <span className="text-sm text-brand-deep font-semibold">Kz {formatKz(itemTotal)}</span>
                           </div>
                           
-                          <div className="text-[10px] text-gray-400 font-light space-y-0.5">
+                          <div className="text-[10px] text-ink/60 font-light space-y-0.5">
                             <p>Qtd: {item.quantity} x Kz {formatKz(item.menuItem.price)}</p>
                             {item.selectedSauce && <p>Molho: {item.selectedSauce}</p>}
                             {item.selectedExtras.length > 0 && (
@@ -1210,7 +1272,7 @@ export default function CustomerPortal({
 
                           <button 
                             onClick={() => handleRemoveFromCart(index)}
-                            className="text-[10px] text-red-400 hover:underline pt-1"
+                            className="text-[10px] text-red-500 hover:underline pt-1"
                           >
                             Excluir item
                           </button>
@@ -1223,47 +1285,47 @@ export default function CustomerPortal({
 
               {/* Summary and Pay Area */}
               {cart.length > 0 && (
-                <div className="p-6 bg-zinc-900/60 border-t border-white/5 space-y-6">
+                <div className="p-6 bg-brand-mist border-t border-line space-y-6">
                   
                   {/* Dynamic Fields */}
                   <div className="space-y-3">
                     <div className="space-y-1.5">
-                      <label className="text-[10px] uppercase tracking-widest text-white/50 font-bold block">Seu Nome para Identificar</label>
+                      <label className="text-[10px] uppercase tracking-widest text-ink/60 font-bold block">Seu Nome para Identificar</label>
                       <input 
                         type="text" 
                         required
                         placeholder="Ex: Alexandre Silva"
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
-                        className="w-full bg-black/40 border border-white/10 rounded-lg py-2 px-3 text-xs text-white focus:outline-none focus:border-gold"
+                        className="w-full bg-white border border-line rounded-lg py-2 px-3 text-xs text-ink focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-[10px] uppercase tracking-widest text-white/50 font-bold block">Cupom de Desconto</label>
+                      <label className="text-[10px] uppercase tracking-widest text-ink/60 font-bold block">Cupom de Desconto</label>
                       <div className="flex gap-2">
                         <input 
                           type="text" 
                           placeholder="Ex: OPALA10"
                           value={appliedCoupon}
                           onChange={(e) => setAppliedCoupon(e.target.value)}
-                          className="flex-1 bg-black/40 border border-white/10 rounded-lg py-2 px-3 text-xs text-white focus:outline-none focus:border-gold"
+                          className="flex-1 bg-white border border-line rounded-lg py-2 px-3 text-xs text-ink focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15"
                         />
                         <button 
                           onClick={handleApplyCoupon}
-                          className="bg-white/10 text-white text-xs px-4 rounded-lg hover:bg-white/20 transition-colors border border-white/10"
+                          className="bg-brand-soft text-ink text-xs px-4 rounded-lg hover:bg-brand-soft transition-colors border border-line"
                         >
                           Aplicar
                         </button>
                       </div>
                       {couponMessage && (
-                        <p className={`text-[10px] ${couponDiscount > 0 ? 'text-green-400' : 'text-red-400'}`}>{couponMessage}</p>
+                        <p className={`text-[10px] ${couponDiscount > 0 ? 'text-emerald-600' : 'text-red-500'}`}>{couponMessage}</p>
                       )}
                     </div>
 
                     {/* Payment Method */}
                     <div className="space-y-1.5">
-                      <label className="text-[10px] uppercase tracking-widest text-white/50 font-bold block">Forma de Pagamento</label>
+                      <label className="text-[10px] uppercase tracking-widest text-ink/60 font-bold block">Forma de Pagamento</label>
                       <div className="grid grid-cols-2 gap-1.5">
                         {[
                           { id: 'cartao', label: 'Cartão de Crédito/Débito' },
@@ -1277,8 +1339,8 @@ export default function CustomerPortal({
                             onClick={() => setPaymentMethod(pm.id as any)}
                             className={`text-[10px] p-2 rounded-lg border text-center transition-all ${
                               paymentMethod === pm.id
-                                ? 'bg-gold/15 border-gold/40 text-gold font-semibold'
-                                : 'bg-black/40 border-white/5 text-gray-400 hover:border-white/12'
+                                ? 'bg-brand/15 border-brand/40 text-brand-deep font-semibold'
+                                : 'bg-white border-line text-ink/60 hover:border-ink/15'
                             }`}
                           >
                             {pm.label}
@@ -1289,31 +1351,31 @@ export default function CustomerPortal({
                   </div>
 
                   {/* Pricing Breakdown */}
-                  <div className="space-y-2 border-t border-white/5 pt-4 text-xs">
-                    <div className="flex justify-between text-white/50">
+                  <div className="space-y-2 border-t border-line pt-4 text-xs">
+                    <div className="flex justify-between text-ink/60">
                       <span>Subtotal</span>
                       <span>Kz {formatKz(cartSubtotal)}</span>
                     </div>
-                    <div className="flex justify-between text-white/50">
+                    <div className="flex justify-between text-ink/60">
                       <span>Taxa de serviço (10%)</span>
                       <span>Kz {formatKz(cartTax)}</span>
                     </div>
                     {cartDiscount > 0 && (
-                      <div className="flex justify-between text-green-400">
+                      <div className="flex justify-between text-emerald-600">
                         <span>Desconto</span>
                         <span>- Kz {formatKz(cartDiscount)}</span>
                       </div>
                     )}
-                    <div className="flex justify-between text-white font-semibold text-sm pt-2 border-t border-white/5">
+                    <div className="flex justify-between text-ink font-semibold text-sm pt-2 border-t border-line">
                       <span>Total do Pedido</span>
-                      <span className="text-gold">Kz {formatKz(cartTotal)}</span>
+                      <span className="text-brand-deep">Kz {formatKz(cartTotal)}</span>
                     </div>
                   </div>
 
                   <button 
                     id="checkout-action"
                     onClick={handleCheckout}
-                    className="w-full bg-gold hover:bg-gold-hover text-black font-extrabold py-4 rounded-full text-xs tracking-widest uppercase transition-all shadow-lg shadow-gold/10"
+                    className="w-full btn-primary text-white font-extrabold py-4 rounded-full text-xs tracking-widest uppercase transition-all "
                   >
                     Enviar Pedido para Cozinha
                   </button>
@@ -1328,33 +1390,33 @@ export default function CustomerPortal({
       <AnimatePresence>
         {isTrackingOpen && activePlacedOrder && (
           <div id="tracking-modal" className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setIsTrackingOpen(false)} />
+            <div className="absolute inset-0 bg-ink/35 backdrop-blur-sm" onClick={() => setIsTrackingOpen(false)} />
             
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative bg-zinc-950 border border-white/10 rounded-3xl w-full max-w-xl p-8 shadow-2xl z-10 text-center space-y-6"
+              className="relative bg-white border border-line rounded-3xl w-full max-w-xl p-8 shadow-[0_40px_100px_-30px_rgba(15,30,48,0.45)] z-10 text-center space-y-6"
             >
               <button 
                 onClick={() => setIsTrackingOpen(false)}
-                className="absolute top-4 right-4 text-white/40 hover:text-white"
+                className="absolute top-4 right-4 text-ink/50 hover:text-ink"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="space-y-1">
-                <span className="text-xs uppercase bg-gold/15 text-gold border border-gold/30 px-3.5 py-1.5 rounded-full tracking-wider font-bold">
+                <span className="text-xs uppercase bg-brand/15 text-brand-deep border border-brand/30 px-3.5 py-1.5 rounded-full tracking-wider font-bold">
                   Acompanhamento Real-Time
                 </span>
-                <h3 className="text-2xl font-serif pt-4 text-white">Código do Pedido: {activePlacedOrder.id}</h3>
-                <p className="text-xs text-white/40 font-light">Mesa associada: {activePlacedOrder.tableId || "Delivery"}</p>
+                <h3 className="text-2xl font-serif pt-4 text-ink">Código do Pedido: {activePlacedOrder.id}</h3>
+                <p className="text-xs text-ink/50 font-light">Mesa associada: {activePlacedOrder.tableId || "Delivery"}</p>
               </div>
 
               {/* Status Visual Tracking Line */}
               <div className="py-8 relative">
                 {/* Line */}
-                <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-white/5 -translate-x-1/2" />
+                <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-brand-mist -translate-x-1/2" />
 
                 {/* Steps */}
                 <div className="space-y-6 relative z-10">
@@ -1375,14 +1437,14 @@ export default function CustomerPortal({
                       <div key={step.id} className="flex gap-4 items-start text-left max-w-md mx-auto">
                         <div className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-all ${
                           isDone 
-                            ? 'bg-gold border-gold text-black font-bold' 
-                            : 'bg-zinc-950 border-white/10 text-white/40'
-                        } ${isCurrent ? 'ring-4 ring-gold/20' : ''}`}>
-                          {isDone ? <CheckCircle2 className="w-4 h-4 text-black" /> : <span>{idx + 1}</span>}
+                            ? 'bg-brand border-brand text-white font-bold' 
+                            : 'bg-white border-line text-ink/50'
+                        } ${isCurrent ? 'ring-4 ring-brand/20' : ''}`}>
+                          {isDone ? <CheckCircle2 className="w-4 h-4 text-white" /> : <span>{idx + 1}</span>}
                         </div>
                         <div>
-                          <h4 className={`text-sm font-medium ${isDone ? 'text-white' : 'text-white/40'}`}>{step.label}</h4>
-                          <p className="text-xs text-white/40 leading-relaxed font-light">{step.desc}</p>
+                          <h4 className={`text-sm font-medium ${isDone ? 'text-ink' : 'text-ink/50'}`}>{step.label}</h4>
+                          <p className="text-xs text-ink/50 leading-relaxed font-light">{step.desc}</p>
                         </div>
                       </div>
                     );
@@ -1391,23 +1453,23 @@ export default function CustomerPortal({
               </div>
 
               {activePlacedOrder.status === 'cancelado' && (
-                <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-4 rounded-lg flex items-center gap-2 text-xs text-left max-w-sm mx-auto">
+                <div className="bg-red-500/10 border border-red-500/20 text-red-500 p-4 rounded-lg flex items-center gap-2 text-xs text-left max-w-sm mx-auto">
                   <AlertCircle className="w-5 h-5 shrink-0" />
                   <span>Este pedido foi cancelado pelo salão. Por favor, acione um garçom ou fale no WhatsApp do restaurante.</span>
                 </div>
               )}
 
-              <div className="space-y-1.5 pt-4 border-t border-white/5">
-                <span className="text-[10px] uppercase tracking-widest text-white/40 block">Tempo médio estimado</span>
-                <span className="text-2xl font-serif text-gold block">15 a 25 Minutos</span>
-                <p className="text-[10px] text-white/40 font-light italic">
+              <div className="space-y-1.5 pt-4 border-t border-line">
+                <span className="text-[10px] uppercase tracking-widest text-ink/50 block">Tempo médio estimado</span>
+                <span className="text-2xl font-serif text-brand-deep block">15 a 25 Minutos</span>
+                <p className="text-[10px] text-ink/50 font-light italic">
                   O painel da cozinha atualiza o status instantaneamente. Mantenha essa tela aberta para acompanhar em tempo real.
                 </p>
               </div>
 
               <button 
                 onClick={() => setIsTrackingOpen(false)}
-                className="w-full bg-white/5 hover:bg-white/10 border border-white/10 py-3 rounded-full text-xs tracking-widest uppercase transition-colors"
+                className="w-full bg-brand-mist hover:bg-brand-soft border border-line py-3 rounded-full text-xs tracking-widest uppercase transition-colors"
               >
                 Minimizar Acompanhamento
               </button>
